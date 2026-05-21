@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@700;800&amp;family=Space+Mono:wght@700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-primary": "#003549",
+                  "primary-container": "#00bfff",
+                  "surface-tint": "#7ad0ff",
+                  "on-surface-variant": "#bcc8d1",
+                  "outline-variant": "#3d4850",
+                  "primary-fixed": "#c3e8ff",
+                  "on-error-container": "#ffdad6",
+                  "on-secondary-fixed-variant": "#004f58",
+                  "background": "#0f1321",
+                  "on-secondary": "#00363d",
+                  "secondary": "#bdf4ff",
+                  "on-error": "#690005",
+                  "primary-fixed-dim": "#7ad0ff",
+                  "on-tertiary-fixed-variant": "#584400",
+                  "surface-variant": "#303444",
+                  "secondary-fixed-dim": "#00daf3",
+                  "surface-container-highest": "#303444",
+                  "surface-container-lowest": "#0a0d1c",
+                  "inverse-on-surface": "#2c303f",
+                  "surface-container-high": "#262939",
+                  "error": "#ffb4ab",
+                  "on-tertiary-fixed": "#241a00",
+                  "on-primary-container": "#004a65",
+                  "surface-bright": "#353849",
+                  "on-surface": "#dfe1f6",
+                  "surface": "#0f1321",
+                  "secondary-container": "#00e3fd",
+                  "tertiary": "#fac700",
+                  "on-secondary-container": "#00616d",
+                  "surface-container": "#1b1f2e",
+                  "surface-container-low": "#171b2a",
+                  "inverse-surface": "#dfe1f6",
+                  "on-tertiary-container": "#554200",
+                  "on-primary-fixed": "#001e2c",
+                  "on-background": "#dfe1f6",
+                  "on-primary-fixed-variant": "#004c69",
+                  "primary": "#8fd6ff",
+                  "secondary-fixed": "#9cf0ff",
+                  "on-secondary-fixed": "#001f24",
+                  "tertiary-fixed-dim": "#f2c000",
+                  "inverse-primary": "#00668a",
+                  "error-container": "#93000a",
+                  "tertiary-container": "#d9ac00",
+                  "outline": "#87929b",
+                  "surface-dim": "#0f1321",
+                  "on-tertiary": "#3d2f00",
+                  "tertiary-fixed": "#ffe08d"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "gutter": "24px",
+                  "container-padding-mobile": "20px",
+                  "unit": "8px",
+                  "container-padding-desktop": "48px",
+                  "card-gap": "16px"
+          },
+          "fontFamily": {
+                  "body-lg": ["Inter"],
+                  "body-md": ["Inter"],
+                  "display-lg-mobile": ["Sora"],
+                  "stats-num": ["Sora"],
+                  "label-caps": ["Space Mono"],
+                  "headline-md": ["Sora"],
+                  "display-lg": ["Sora"]
+          },
+          "fontSize": {
+                  "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                  "stats-num": ["20px", {"lineHeight": "1", "fontWeight": "600"}],
+                  "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                  "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                  "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      background: rgba(48, 52, 68, 0.4);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .neon-border-glow:focus-within {
+      box-shadow: 0 0 15px rgba(0, 227, 253, 0.4);
+      border-color: #00e3fd;
+    }
+    .mesh-gradient {
+      background: radial-gradient(at 0% 0%, rgba(143, 214, 255, 0.1) 0px, transparent 50%),
+                  radial-gradient(at 100% 100%, rgba(0, 227, 253, 0.05) 0px, transparent 50%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md mesh-gradient min-h-screen flex flex-col">
+<!-- TopNavBar Implementation -->
+<header class="bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] sticky top-0 z-50 flex justify-between items-center w-full px-gutter py-4">
+<div class="flex items-center gap-4">
+<h1 class="font-display-lg text-headline-md font-extrabold text-primary drop-shadow-[0_0_8px_rgba(143,214,255,0.5)]">Region Explorer</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/region_explorer/">Explorer</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/pok_dex_dashboard/">Pokédex</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/battle_arena_simulator/">Arena</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/multimedia_gallery/">Media</a>
+<a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1 drop-shadow-[0_0_5px_rgba(0,227,253,0.8)]" href="/about_support_hub/">About</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-white/5 p-2 rounded-full transition-all duration-300 scale-95 active:scale-90">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden">
+<img alt="Pokéball profile button" class="w-full h-full object-cover" data-alt="A futuristic circular profile avatar icon representing a high-ranking Pokémon trainer. The avatar has a sleek, digital illustration style with neon cyan highlights and a subtle glowing outer ring. The background is a deep navy blue, maintaining a cinematic technophile aesthetic consistent with a high-end gaming interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc6lnsKZZItP-aXAWfSEaovR3ehcw8MmE7nLYV04LLF7pVhsKfl46PzXTTakuFl2ztuV8wDl6sB1t26QFUER8HF_madG1MObR0nE5q0EQXQKh507VqUfil4yJ28sdA2mr04y51q7H1LsHG6m6CGwajgQiTndsNO5RZIFndhpLn4HG-0HM95Bm-xYnn-wIi8AcjGATVg-p1zOp-cMIURJLorAwobwIKU_ZHQn1tzcJURSxhoEM7ob1tpqSwfvqFigsZZPOdn1Sr-N2y"/>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative py-24 px-gutter overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent opacity-30"></div>
+</div>
+<div class="max-w-6xl mx-auto relative z-10">
+<div class="flex flex-col items-center text-center space-y-6">
+<span class="font-label-caps text-label-caps text-tertiary bg-tertiary/10 px-4 py-1 rounded-full border border-tertiary/20">Project Eevee-01</span>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Deciphering the <br/>Digital Frontier</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+            Region Explorer is a high-fidelity geospatial intelligence platform designed for the modern trainer. We merge advanced data visualization with immersive lore-tracking to map the untamed regions of the world.
+          </p>
+</div>
+</div>
+</section>
+<!-- Bento Content Grid -->
+<section class="px-gutter pb-24">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-card-gap">
+<!-- About Content (Large Card) -->
+<div class="md:col-span-8 glass-panel rounded-xl p-8 flex flex-col justify-between space-y-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-secondary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">info</span> Our Mission
+            </h3>
+<p class="text-on-surface-variant leading-relaxed mb-6">
+              Founded by a collective of researchers and elite trainers, Region Explorer serves as the definitive hub for ecological data and battle stratagems. Our systems process millions of data points across eight major continents to provide real-time updates on habitat shifts and arena dominance.
+            </p>
+<div class="flex flex-wrap gap-3">
+<span class="px-3 py-1 bg-surface-container-high rounded-full border border-white/5 font-label-caps text-[10px] text-primary-container">REAL-TIME TELEMETRY</span>
+<span class="px-3 py-1 bg-surface-container-high rounded-full border border-white/5 font-label-caps text-[10px] text-primary-container">GEOSPATIAL MAPPING</span>
+<span class="px-3 py-1 bg-surface-container-high rounded-full border border-white/5 font-label-caps text-[10px] text-primary-container">LORE ARCHIVING</span>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-8 border-t border-white/10">
+<div>
+<div class="font-stats-num text-stats-num text-primary">151+</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant">REGIONS MAPPED</div>
+</div>
+<div>
+<div class="font-stats-num text-stats-num text-primary">4.2M</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant">TRAINER NODES</div>
+</div>
+<div>
+<div class="font-stats-num text-stats-num text-primary">99.9%</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant">UPTIME</div>
+</div>
+<div>
+<div class="font-stats-num text-stats-num text-primary">A++</div>
+<div class="font-label-caps text-[10px] text-on-surface-variant">SECURITY</div>
+</div>
+</div>
+</div>
+<!-- Tech Stack Sidebar -->
+<div class="md:col-span-4 space-y-card-gap">
+<div class="glass-panel rounded-xl p-6 border-l-4 border-primary">
+<h4 class="font-label-caps text-label-caps text-primary mb-4">ENGINE PROTOCOLS</h4>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-on-surface text-sm">Visual Core</span>
+<span class="text-xs font-label-caps text-secondary-container">VUE 4.0</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-primary to-secondary-container h-full w-[85%] shadow-[0_0_10px_#8fd6ff]"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface text-sm">Data Mesh</span>
+<span class="text-xs font-label-caps text-secondary-container">GRAPHQL</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-primary to-secondary-container h-full w-[92%] shadow-[0_0_10px_#8fd6ff]"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface text-sm">Neural Link</span>
+<span class="text-xs font-label-caps text-secondary-container">AWS KINETIC</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-gradient-to-r from-primary to-secondary-container h-full w-[78%] shadow-[0_0_10px_#8fd6ff]"></div>
+</div>
+</div>
+</div>
+<div class="glass-panel rounded-xl overflow-hidden relative group">
+<img class="w-full h-48 object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500" data-alt="A high-tech digital control room filled with floating holographic screens displaying complex data maps and 3D terrain models. The environment is dark with vibrant neon blue and cyan illumination. The atmosphere is professional, sleek, and cinematic, evoking a sense of deep research and technological mastery in a futuristic setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjAV45HJydvW2gTGrIpAAqvn6EM2xUvWqab5jEIpaunCTWdeL0TQ26hulxk_gGzEleL6kX-QlbDfynRTwHxAhehCab38BBvWwaqQ5-G3pHF4SntGDmCK_D2cMP7CbGjIqoPscLO5dAi8Y0vk6n_VTSvqgdXm9J9lE_4Y4Efwztg2JrI7XnCXsHXEUYaWv-CJzWziBtSkqF0-6yGImwTukFXwT_cJ6ct7KXD1yQlqjla73fUfBjey7gAmOJTFc4NfnUvUuMuUh28BzQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent flex items-end p-6">
+<span class="font-label-caps text-label-caps text-white">CENTRAL HUB STATUS: OPTIMAL</span>
+</div>
+</div>
+</div>
+<!-- Team Section -->
+<div class="md:col-span-12 py-12">
+<h3 class="font-headline-md text-headline-md text-primary mb-8 text-center uppercase tracking-widest">Leadership Collective</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-card-gap">
+<!-- Member 1 -->
+<div class="glass-panel rounded-xl p-6 hover:scale-[1.02] transition-transform duration-300">
+<div class="w-24 h-24 rounded-full border-2 border-primary/30 mx-auto mb-4 overflow-hidden p-1">
+<img alt="Team member" class="w-full h-full rounded-full object-cover" data-alt="A stylized digital portrait of a professional male technologist in a futuristic navy blue jacket. The artwork uses clean lines and a soft glowing aesthetic with primary blue accents. The character has an intelligent and visionary expression, set against a dark glassmorphic background consistent with a high-end anime UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHXmRCDNo4F6kSEbSf77OzphYDj_6VHMrm4L5rblvXfcvRAA1XKpGiLoRT7MIUFE9AUD4IiJgOo8JMjmVsCe2hoCS9iRd-Ulzyr0fDPWcvb7iq9hBtBpDGccCjP3tq4xsDwkP0mfNK7CHAcVBcBR6i5hyHagCPMIR8mk5tZbtZ_j3AI49Nd1JabsDcnxm7Dbz6IbLsVCsA6hqlsJN-S2oaBEFLAsNeWRWIcQW85wYAfe89ZanPoONSbr7eR43_7NQ29veaR3yy2ZiJ"/>
+</div>
+<div class="text-center">
+<h4 class="font-headline-md text-lg text-on-surface">Dr. Silas Vance</h4>
+<p class="font-label-caps text-[10px] text-tertiary mb-4">CHIEF ARCHITECT</p>
+<div class="flex justify-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined hover:text-primary cursor-pointer text-sm">alternate_email</span>
+<span class="material-symbols-outlined hover:text-primary cursor-pointer text-sm">terminal</span>
+</div>
+</div>
+</div>
+<!-- Member 2 -->
+<div class="glass-panel rounded-xl p-6 hover:scale-[1.02] transition-transform duration-300">
+<div class="w-24 h-24 rounded-full border-2 border-primary/30 mx-auto mb-4 overflow-hidden p-1">
+<img alt="Team member" class="w-full h-full rounded-full object-cover" data-alt="A stylized digital portrait of a female lead developer with a futuristic tech headset. The illustration style is polished and anime-inspired with glowing cyan highlights. Her expression is focused and determined. The overall color palette is dominated by deep blues and vibrant electric accents, maintaining cinematic visual quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASjbPbc7v7pBKTHGekfReZesrFqHCHkxFK99qNQb_4P4hB6nFl5XmWZr2ZOgDwysEjGTBoSTsHOUtWAI8dZyjwZUMFCNUhXsp-gTKzKPqhm_CQRTv3iBJenpL5NAmcYYuzLcBUyybm0Q8mvGpVMXYo3253kXpRUGNWY10-m9LUXwODvUPA3sQpWCFUm2OV2mrAbZHXf9LCyKtki_dz4OgufyZFpc9Zsz8XY5wK_HUNcyQ8JolLlKGcetjaWuvfhqFjSVswwPjfN1zx"/>
+</div>
+<div class="text-center">
+<h4 class="font-headline-md text-lg text-on-surface">Elena Kross</h4>
+<p class="font-label-caps text-[10px] text-tertiary mb-4">DATA DIRECTOR</p>
+<div class="flex justify-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined hover:text-primary cursor-pointer text-sm">public</span>
+<span class="material-symbols-outlined hover:text-primary cursor-pointer text-sm">share</span>
+</div>
+</div>
+</div>
+<!-- Member 3 -->
+<div class="glass-panel rounded-xl p-6 hover:scale-[1.02] transition-transform duration-300">
+<div class="w-24 h-24 rounded-full border-2 border-primary/30 mx-auto mb-4 overflow-hidden p-1">
+<img alt="Team member" class="w-full h-full rounded-full object-cover" data-alt="A sophisticated digital illustration of a male operations lead in high-tech urban gear. The lighting is dramatic with neon yellow and blue rim lights. The art style is hyper-modern and anime-influenced, showing a confident leader. The background features subtle digital circuitry patterns on a deep navy surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE0ZfkkcmqyKqPnwtWM9UP8wJ9hV6I7-sD-O9LzkFb16EdPLrMkQeeFVwflrXK3e-5rmKr7Vz5RHqHXiLDEtKStadu8ap-da0en3E8-sF4koTMAfDTiUHEQDeAHiN2oRyk6YsYs6z2hCuv2WGNYRHOTcGPogAZZFoQzjjLcMH4IFf-EbI7GWBkc0mX9XTkS-1OPf3TO4uN21WAI5ThEmBVa8oYDtrsh7hVa5CQza2_4cFI8_yhNrXYh5VXTYX6mLQYt0QFUtopgXBA"/>
+</div>
+<div class="text-center">
+<h4 class="font-headline-md text-lg text-on-surface">Jaxen Thorne</h4>
+<p class="font-label-caps text-[10px] text-tertiary mb-4">OPS COMMANDER</p>
+<div class="flex justify-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined hover:text-primary cursor-pointer text-sm">radar</span>
+<span class="material-symbols-outlined hover:text-primary cursor-pointer text-sm">link</span>
+</div>
+</div>
+</div>
+<!-- Member 4 -->
+<div class="glass-panel rounded-xl p-6 hover:scale-[1.02] transition-transform duration-300">
+<div class="w-24 h-24 rounded-full border-2 border-primary/30 mx-auto mb-4 overflow-hidden p-1">
+<img alt="Team member" class="w-full h-full rounded-full object-cover" data-alt="A digital art portrait of a female creative director with vibrant aesthetic elements. She wears stylish, futuristic glasses that reflect digital data. The style is cinematic and high-production, using a rich palette of blacks and whites with intense neon accents. Her expression is imaginative and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDIcWFhNPvx9ZlWxc37eKV1cLe5o93Ka_DVvN-emtS0CFvY8o6TGorbt5OL_KawvGmsuHGDGX_pHs9qRM6UpC7qVAZwxTOOfALFk-LkrnEGBynZqnStosn433cdQSleRSyooX94obpPZutfOojSQ-XZu-ofYj45nwqynDUygt0NyBGDAfCe-NkkPLsJ1LYoU01DS9jb5RwEqy60RkDbWTyGfFoucSqSzscyFGvyacZx3IahZrqsGnohhVFDyvDv65V77wkQFTqPlNP"/>
+</div>
+<div class="text-center">
+<h4 class="font-headline-md text-lg text-on-surface">Mira Moon</h4>
+<p class="font-label-caps text-[10px] text-tertiary mb-4">VISUAL LEAD</p>
+<div class="flex justify-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined hover:text-primary cursor-pointer text-sm">palette</span>
+<span class="material-symbols-outlined hover:text-primary cursor-pointer text-sm">layers</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Contact Section -->
+<div class="md:col-span-7 glass-panel rounded-xl p-8">
+<h3 class="font-headline-md text-headline-md text-primary mb-2 uppercase">Establish Comms</h3>
+<p class="text-on-surface-variant text-sm mb-8">Direct uplink to our command center. Expect response within 24 standard cycles.</p>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2 neon-border-glow">
+<label class="font-label-caps text-[10px] text-on-surface-variant uppercase ml-1">Trainer ID</label>
+<input class="w-full bg-surface-container-low border border-white/10 rounded-lg px-4 py-3 text-on-surface focus:ring-0 focus:outline-none transition-all placeholder:text-white/20" placeholder="E.g. RED_7782" type="text"/>
+</div>
+<div class="space-y-2 neon-border-glow">
+<label class="font-label-caps text-[10px] text-on-surface-variant uppercase ml-1">Secure Channel</label>
+<input class="w-full bg-surface-container-low border border-white/10 rounded-lg px-4 py-3 text-on-surface focus:ring-0 focus:outline-none transition-all placeholder:text-white/20" placeholder="email@nexus.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2 neon-border-glow">
+<label class="font-label-caps text-[10px] text-on-surface-variant uppercase ml-1">Transmission Priority</label>
+<select class="w-full bg-surface-container-low border border-white/10 rounded-lg px-4 py-3 text-on-surface focus:ring-0 focus:outline-none transition-all">
+<option>Standard Inquiry</option>
+<option>Arena Dispute</option>
+<option>System Bug Report</option>
+<option>Elite Rank Application</option>
+</select>
+</div>
+<div class="space-y-2 neon-border-glow">
+<label class="font-label-caps text-[10px] text-on-surface-variant uppercase ml-1">Encrypted Message</label>
+<textarea class="w-full bg-surface-container-low border border-white/10 rounded-lg px-4 py-3 text-on-surface focus:ring-0 focus:outline-none transition-all placeholder:text-white/20" placeholder="Enter transmission data..." rows="4"></textarea>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-secondary-container py-4 rounded-lg font-label-caps text-on-primary flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(0,191,255,0.4)] transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">send</span>
+              INITIATE UPLINK
+            </button>
+</form>
+</div>
+<!-- FAQ Sidebar -->
+<div class="md:col-span-5 space-y-card-gap">
+<div class="glass-panel rounded-xl p-8 h-full">
+<h3 class="font-headline-md text-headline-md text-primary mb-6">FAQ</h3>
+<div class="space-y-6">
+<div class="border-b border-white/5 pb-4">
+<h5 class="text-secondary font-medium mb-2 text-sm">How do I access the Arena?</h5>
+<p class="text-on-surface-variant text-xs leading-relaxed">Arenas are restricted to Trainers who have registered at least 50 unique species in their regional Pokédex.</p>
+</div>
+<div class="border-b border-white/5 pb-4">
+<h5 class="text-secondary font-medium mb-2 text-sm">Is my data encrypted?</h5>
+<p class="text-on-surface-variant text-xs leading-relaxed">Yes. All trainer telemetries are shielded with 256-bit Porygon-Z encryption protocols.</p>
+</div>
+<div class="border-b border-white/5 pb-4">
+<h5 class="text-secondary font-medium mb-2 text-sm">Can I submit region data?</h5>
+<p class="text-on-surface-variant text-xs leading-relaxed">Research Hub access is granted to Master-rank trainers only. Use the contact form to apply for credentials.</p>
+</div>
+<div class="pb-4">
+<h5 class="text-secondary font-medium mb-2 text-sm">What is Project Eevee-01?</h5>
+<p class="text-on-surface-variant text-xs leading-relaxed">The internal codename for our next-gen habitat simulation engine, launching Q4 2024.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Implementation -->
+<footer class="w-full py-12 px-gutter grid grid-cols-1 md:grid-cols-2 gap-card-gap mt-auto bg-surface-container-lowest border-t border-outline-variant">
+<div class="space-y-6">
+<h2 class="font-display-lg text-primary-fixed-dim text-headline-md uppercase tracking-tighter">Region Explorer</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+        An immersive geospatial intelligence framework designed for the elite Pokémon Trainer. Part of the Global Research Initiative.
+      </p>
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-80 uppercase">© 2024 POKÉMON REGION EXPLORER. PROJECT EEVEE-01.</p>
+</div>
+<div class="grid grid-cols-2 gap-8 md:justify-items-end">
+<div class="flex flex-col gap-3">
+<h4 class="font-label-caps text-label-caps text-primary mb-2">RESOURCES</h4>
+<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100 font-label-caps text-[10px]" href="#">ARCHIVES</a>
+<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100 font-label-caps text-[10px]" href="#">RESEARCH HUB</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-label-caps text-label-caps text-primary mb-2">LEGAL</h4>
+<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100 font-label-caps text-[10px]" href="#">PRIVACY PROTOCOL</a>
+<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100 font-label-caps text-[10px]" href="#">TERMS OF SERVICE</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Sora:wght@600;700;800&amp;family=Space+Mono:wght@700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 768px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1200px) { .masonry-grid { column-count: 3; } }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#003549",
+                        "primary-container": "#00bfff",
+                        "surface-tint": "#7ad0ff",
+                        "on-surface-variant": "#bcc8d1",
+                        "outline-variant": "#3d4850",
+                        "primary-fixed": "#c3e8ff",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "background": "#0f1321",
+                        "on-secondary": "#00363d",
+                        "secondary": "#bdf4ff",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#7ad0ff",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "surface-variant": "#303444",
+                        "secondary-fixed-dim": "#00daf3",
+                        "surface-container-highest": "#303444",
+                        "surface-container-lowest": "#0a0d1c",
+                        "inverse-on-surface": "#2c303f",
+                        "surface-container-high": "#262939",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-primary-container": "#004a65",
+                        "surface-bright": "#353849",
+                        "on-surface": "#dfe1f6",
+                        "surface": "#0f1321",
+                        "secondary-container": "#00e3fd",
+                        "tertiary": "#fac700",
+                        "on-secondary-container": "#00616d",
+                        "surface-container": "#1b1f2e",
+                        "surface-container-low": "#171b2a",
+                        "inverse-surface": "#dfe1f6",
+                        "on-tertiary-container": "#554200",
+                        "on-primary-fixed": "#001e2c",
+                        "on-background": "#dfe1f6",
+                        "on-primary-fixed-variant": "#004c69",
+                        "primary": "#8fd6ff",
+                        "secondary-fixed": "#9cf0ff",
+                        "on-secondary-fixed": "#001f24",
+                        "tertiary-fixed-dim": "#f2c000",
+                        "inverse-primary": "#00668a",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#d9ac00",
+                        "outline": "#87929b",
+                        "surface-dim": "#0f1321",
+                        "on-tertiary": "#3d2f00",
+                        "tertiary-fixed": "#ffe08d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-padding-mobile": "20px",
+                        "unit": "8px",
+                        "container-padding-desktop": "48px",
+                        "card-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Sora"],
+                        "stats-num": ["Sora"],
+                        "label-caps": ["Space Mono"],
+                        "headline-md": ["Sora"],
+                        "display-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                        "stats-num": ["20px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface/60 backdrop-blur-xl docked full-width top-0 sticky border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] z-50">
+<div class="flex justify-between items-center w-full px-gutter py-4">
+<div class="flex items-center gap-8">
+<span class="font-display-lg text-headline-md font-extrabold text-primary drop-shadow-[0_0_8px_rgba(143,214,255,0.5)]">Region Explorer</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/region_explorer/">Explorer</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/pok_dex_dashboard/">Pokedex</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/battle_arena_simulator/">Arena</a>
+<a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1 drop-shadow-[0_0_5px_rgba(0,227,253,0.8)]" href="/multimedia_gallery/">Media</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 rounded-full transition-all duration-300 scale-95 active:scale-90">notifications</button>
+<div class="w-10 h-10 rounded-full border border-primary/30 overflow-hidden">
+<img alt="Pokéball profile button" class="w-full h-full object-cover" data-alt="A highly detailed close-up of a futuristic chrome Pokéball resting on a clean, white minimalist surface. The lighting is crisp and cinematic, casting soft shadows. The style is hyper-modern and clean, consistent with a high-end digital interface for elite trainers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADktvGZ8zuGdDlB9ynWJq9by1MwiBP1-UONJYpOXqvC2aauYSpaq8Fz6mH2bWOp0zHzjACDL-qV-uLhFkuvkioxKDUuygQgzLfrJspdJ118XgblUbXGcD7UblpTeaafk82dWk_vE7ARKsswM9-Aru7FwBrGI6ncRH3Fhpk_9nGC4Ld9mzfEVq4_ZyLuNtFP4EPF3MYZhRu44upJpMkIP3PM5h7Ayh45J9YDo4if-Ay4UmzDHtul8j9qHuWiVFgM85mds7deJHL4se2"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col h-screen w-[280px] fixed left-0 top-0 bg-surface-container-low/80 backdrop-blur-2xl border-r border-white/5 shadow-2xl py-8 px-4 z-40">
+<div class="mt-20 flex flex-col gap-2">
+<div class="flex items-center gap-4 px-4 py-6 border-b border-white/10 mb-6">
+<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-3xl" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-primary">Trainer Ace</p>
+<p class="font-body-md text-sm text-on-surface-variant opacity-70">Master League</p>
+</div>
+</div>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200 translate-x-1" href="/home_pok_mon_region_explorer/">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200 translate-x-1" href="/region_explorer/">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-caps text-label-caps">Regions</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200 translate-x-1" href="/pok_dex_dashboard/">
+<span class="material-symbols-outlined">charging_station</span>
+<span class="font-label-caps text-label-caps">Pokedex</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200 translate-x-1" href="/battle_arena_simulator/">
+<span class="material-symbols-outlined">swords</span>
+<span class="font-label-caps text-label-caps">Arena</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-primary-container/20 text-primary-container border-l-4 border-primary-container font-bold translate-x-1" href="/audio_experience_room/">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">library_music</span>
+<span class="font-label-caps text-label-caps">Studio</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200 translate-x-1" href="/gym_leader_showcase/">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-label-caps text-label-caps">Gyms</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-2 border-t border-white/5 pt-6">
+<button class="w-full bg-secondary-container text-on-secondary-container font-bold py-3 rounded-xl shadow-[0_0_15px_rgba(0,227,253,0.3)] hover:brightness-110 transition-all mb-4">
+                    Enter Battle
+                </button>
+<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-primary transition-all" href="/about_support_hub/">
+<span class="material-symbols-outlined text-sm">info</span>
+<span class="text-xs uppercase tracking-widest font-bold">About</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-primary transition-all" href="/about_support_hub/">
+<span class="material-symbols-outlined text-sm">contact_support</span>
+<span class="text-xs uppercase tracking-widest font-bold">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-[280px] px-gutter py-12">
+<!-- Page Header -->
+<div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="max-w-2xl">
+<h1 class="font-display-lg text-display-lg text-primary mb-4">Studio Media</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">An immersive collection of regional landscapes, legendary encounters, and precision-engineered trainer gear renders.</p>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap gap-2">
+<button class="px-6 py-2 rounded-full bg-primary-container text-on-primary-container font-label-caps text-label-caps border border-primary/50 shadow-[0_0_10px_rgba(0,191,255,0.4)]">All Works</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps border border-white/5 hover:bg-white/10 transition-all">Wallpapers</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps border border-white/5 hover:bg-white/10 transition-all">3D Renders</button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps border border-white/5 hover:bg-white/10 transition-all">Fan Art</button>
+</div>
+</div>
+<!-- Masonry Grid -->
+<div class="masonry-grid">
+<!-- Item 1: Wide Render -->
+<div class="masonry-item group relative overflow-hidden rounded-xl border border-white/10 glass-panel hover:scale-[1.02] hover:border-tertiary transition-all duration-300">
+<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="A sprawling panoramic digital render of a futuristic Neo-Tokyo styled Pokémon City at sunset. Neon cyan and electric purple light up the high-tech skyscrapers while silhouettes of flying Pokémon traverse the orange-tinted clouds. The style is cinematic and atmospheric with deep blue shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAcyVzpsjDeuz30x-8kUbkOVpU3-mugS507XjAzuDW1xpmrW9f3s5zL5uDo0MiKaA3j5BKrAwOiwdlphc-5mR7BN_WWVYF5zaTcVSyR7ayX9__FpTlPFyG1uMyOYS-R1uke_OScbXai2LBPA4yM9kABqswIDY_EzqbgKiOqOs28DojtosM5jiUw5kVsZJlCedSC18fCB1R9p6yZTcEGLn6FJKMLX3bQwSpDlUqCOaQoCHiVW2noKKsbgDEybt9L_rAkvhsbCu0QWPq"/>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">3D Render</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Neo-Celadon Nights</h3>
+<p class="text-sm text-primary">By Artist X-71</p>
+</div>
+</div>
+<!-- Item 2: Portrait Wallpaper -->
+<div class="masonry-item group relative overflow-hidden rounded-xl border border-white/10 glass-panel hover:scale-[1.02] hover:border-tertiary transition-all duration-300">
+<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="An abstract cinematic portrait of a legendary bird Pokémon composed of glowing energy particles. The background is a deep, layered navy space with floating technical UI elements. Vibrant yellow and electric blue lightning streaks across the composition, creating a sense of intense power and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOTU2qLni0t4XJpCOvbDP80XmuNzpD2qACFFkm7eOh4m4nJe3UnADBvB6A_6-VqWctsf1uq1-KYX0K-lSxcv3nyyusrZWkp9ORkfy4blbMO6ENf10LPrn466erNFsVoqZjKLgA3bxfuWdQaUwttMPJdEPotVwYUwT_LZcJNbhnMOJcDduG_1v-oS6BMqimLbxmY0iy1RLyLWzMd8WEU1X7q8Tc2sOEzuxE0uKcSaUH7akCJA4DKdbvoDGmzfGKxdv6ZhdzTczphAPn"/>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-primary-container text-on-primary-container text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Wallpaper</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Voltage Surge</h3>
+<p class="text-sm text-primary">Kanto Division Archives</p>
+</div>
+</div>
+<!-- Item 3: Square Fan Art -->
+<div class="masonry-item group relative overflow-hidden rounded-xl border border-white/10 glass-panel hover:scale-[1.02] hover:border-tertiary transition-all duration-300">
+<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="A stylized minimalist digital illustration of a fire-type starter Pokémon sitting in a lush, luminous jungle glade. The lighting is soft and ethereal with firefly-like embers floating in the air. The color palette features warm oranges, deep teals, and soft golds in a high-production anime editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlriwA2WPjbJQFbM0myu4cEwsTahAHTWbFye9nRp-zdEL8bZzfcSu6EwkTmIj5oGn7Dv0HAfj-kCYHKYZbjdHg-oF-vjWmG0_hF15-_-0WbSrDlN7yNe89LP5kvZjCT0T4qkgOocCxJVxUdCYT-KZvAj-8m7VcipP6i9hHRKwAby_CdTQqMXzQmCNU-tr1gC5MFAQFsAbB7r6vMOXaCt0FSl-9GCIe7-_Oe2dle2urpyw_dwUHRMXCAgJwOp_qNX_HeU17o6JMD42M"/>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-tertiary text-on-tertiary text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Fan Art</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Echoes of Ember</h3>
+<p class="text-sm text-primary">Studio G-09</p>
+</div>
+</div>
+<!-- Item 4: Detail Gear Render -->
+<div class="masonry-item group relative overflow-hidden rounded-xl border border-white/10 glass-panel hover:scale-[1.02] hover:border-tertiary transition-all duration-300">
+<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="A macro-photography style render of a high-tech trainer's wrist device. The device features a holographic display projected into the air, showing complex Pokémon data. The materials include carbon fiber and brushed titanium with blue LED indicators. The mood is sophisticated and technophile-focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXdhmH9Ud0VTk8TvHHEtbtR89NT4OL27RTV_fN4W1v4fP1LaqElgbuWDcvXuFZh2ewNfYrHKupf8evEqnFW_MxsWjrs9sABjCk1KJFv1q0EdhtX97jtlKIdKAKRnfDsuexey4Tr3o_gchxQFhDVKCOm4dZm1dvvb68i15TJNnSaZRV7rtovWrB_oFnqVXx5u9zGZmuR9kZoWAcHu4KbihPbB2aMLMQ_uXXCVdaqE-98Pl64s6_LpC5KwO1FdpPJwXAiXLrBZwDWFth"/>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">3D Render</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">HUD Interface Mark IV</h3>
+<p class="text-sm text-primary">Sylph Co. R&amp;D</p>
+</div>
+</div>
+<!-- Item 5: Nature Landscape -->
+<div class="masonry-item group relative overflow-hidden rounded-xl border border-white/10 glass-panel hover:scale-[1.02] hover:border-tertiary transition-all duration-300">
+<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="A vibrant, abstract landscape representing the ethereal Distortion World. Gravitational anomalies pull floating islands into impossible angles while purple and pink nebulae swirl in the deep space background. The visual style is hyper-saturated and luminous, creating a sense of infinite, alien mystery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwyuywhEOSM3_ZtmsEkzCzLvQKvrm7uwxcAv9Adft9ifrThoMne6n8-E52wmIA5wkblpBuqmCZ5wUUvtA9_su68u-Av112XGib1uxtSRRmp_B9Ntf8lmkGVEKYRJvtpQxuk9158yB-R0uMfmGLsPXWk7e4JUna4GiHybY_lvJtjeZZz2aBqX6j1n6wcD7ONBW06SquDp34hFMrxz82nLlZFMoGjU58TincKnDvVvm4Bf9l2YtbIZxfAm3MlhHpbYW5RnEsgybY6bAw"/>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-primary-container text-on-primary-container text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Wallpaper</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Dimensional Breach</h3>
+<p class="text-sm text-primary">Origin Research Hub</p>
+</div>
+</div>
+<!-- Item 6: Character Portrait -->
+<div class="masonry-item group relative overflow-hidden rounded-xl border border-white/10 glass-panel hover:scale-[1.02] hover:border-tertiary transition-all duration-300">
+<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="A dramatic profile silhouette of a mysterious elite trainer standing against a blinding neon cyan light source. Their high-collared techwear jacket features glowing seams. Particles of digital dust float in the air, captured in sharp focus. The lighting is high-contrast and evokes a feeling of high-stakes competition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcEWYTPU6qFd_uW7dY0HZWVBN5YhTH9BtahAY9rrjjAq1cY7PYFlU8WJEomilAUtNKZVkP40hD5w9xeOLB9SfEoQXPN_cLwmbSFGVx-w5r5kOkKrQuQIKeXZfY8eUtBKaqt4BDk2-2K0_WShvYnSoEaaKSWUezi053DTIkcz_-WcWNVjRapmuPS3ZKyrNtoO7Pn92wDeO7mXVbAp6JTYMebSM1ENG3IjIeW6mGhe6e9nhf_Pu0qEGe_3dV2ZOjn6uvNHwGz84E5uau"/>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-tertiary text-on-tertiary text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Fan Art</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">The Champion's Shadow</h3>
+<p class="text-sm text-primary">Aura Artists Guild</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-12 px-gutter grid grid-cols-1 md:grid-cols-2 gap-card-gap mt-auto bg-surface-container-lowest border-t border-outline-variant">
+<div>
+<span class="font-display-lg text-primary-fixed-dim text-headline-md mb-4 block">REGION EXPLORER</span>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-6">Access the definitive visual database for modern trainers. Curating the finest captures from across the eight known regions.</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-60">© 2024 POKÉMON REGION EXPLORER. PROJECT EEVEE-01.</p>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-primary">Resources</span>
+<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Archives</a>
+<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Research Hub</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-primary">Legal</span>
+<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Protocol</a>
+<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<!-- Lightbox Mockup Overlay (Hidden by default, used for interaction visual) -->
+<div class="fixed inset-0 bg-background/95 z-[100] backdrop-blur-2xl hidden items-center justify-center p-gutter">
+<div class="relative w-full max-w-6xl aspect-video rounded-2xl border border-white/20 glass-panel overflow-hidden shadow-[0_0_100px_rgba(0,191,255,0.2)]">
+<button class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-on-surface">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="flex h-full flex-col md:flex-row">
+<div class="flex-1 bg-black/40 flex items-center justify-center">
+<img class="max-w-full max-h-full object-contain p-8" data-alt="A sprawling panoramic digital render of a futuristic Neo-Tokyo styled Pokémon City at sunset. Neon cyan and electric purple light up the high-tech skyscrapers while silhouettes of flying Pokémon traverse the orange-tinted clouds." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBywHXjgS8dpcXYeDcirH659ibpKgVTzIyg169VCm3O6cEKCaxRG_BSGbGozXbF150RwBMIwiy1UU12soGD_s8yke8gwQXOQq9ftCpRN-eHy95Cr9Z1hL2Ix75dA5y8rbM8oex2oxcLmyfdWxbWwr6TBOHwRFomNlGAfQgofOqiHUV_nRFzb4G_bhbsTYxyPZx-hEac37rb5h6pfGPn6i0QALb3zUrpsMAnHA5sD1hOEZRJuCCsSLIv5iWjmKWLJAd0QbOhsFJc5uvD"/>
+</div>
+<div class="w-full md:w-80 p-8 border-l border-white/10 flex flex-col gap-6">
+<div>
+<span class="font-label-caps text-label-caps text-primary mb-2 block uppercase">Current Selection</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Neo-Celadon Nights</h2>
+<p class="text-on-surface-variant text-sm mt-2">Captured during the Phase 4 Dusk Simulation.</p>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-xs uppercase text-on-surface-variant">Resolution</span>
+<span class="text-xs font-stats-num text-primary">3840 x 2160</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs uppercase text-on-surface-variant">License</span>
+<span class="text-xs font-stats-num text-primary">CC-BY-4.0</span>
+</div>
+</div>
+<button class="w-full py-4 rounded-xl bg-primary-container text-on-primary font-bold flex items-center justify-center gap-2 hover:brightness-110 shadow-lg shadow-primary-container/20 mt-auto">
+<span class="material-symbols-outlined">download</span>
+                        Download HD Wallpaper
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

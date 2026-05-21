@@ -1,0 +1,451 @@
+<html class="dark"><head>
+<meta charset="utf-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@600;700;800&amp;family=Space+Mono:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-primary": "#003549",
+                  "primary-container": "#00bfff",
+                  "surface-tint": "#7ad0ff",
+                  "on-surface-variant": "#bcc8d1",
+                  "outline-variant": "#3d4850",
+                  "primary-fixed": "#c3e8ff",
+                  "on-error-container": "#ffdad6",
+                  "on-secondary-fixed-variant": "#004f58",
+                  "background": "#0f1321",
+                  "on-secondary": "#00363d",
+                  "secondary": "#bdf4ff",
+                  "on-error": "#690005",
+                  "primary-fixed-dim": "#7ad0ff",
+                  "on-tertiary-fixed-variant": "#584400",
+                  "surface-variant": "#303444",
+                  "secondary-fixed-dim": "#00daf3",
+                  "surface-container-highest": "#303444",
+                  "surface-container-lowest": "#0a0d1c",
+                  "inverse-on-surface": "#2c303f",
+                  "surface-container-high": "#262939",
+                  "error": "#ffb4ab",
+                  "on-tertiary-fixed": "#241a00",
+                  "on-primary-container": "#004a65",
+                  "surface-bright": "#353849",
+                  "on-surface": "#dfe1f6",
+                  "surface": "#0f1321",
+                  "secondary-container": "#00e3fd",
+                  "tertiary": "#fac700",
+                  "on-secondary-container": "#00616d",
+                  "surface-container": "#1b1f2e",
+                  "surface-container-low": "#171b2a",
+                  "inverse-surface": "#dfe1f6",
+                  "on-tertiary-container": "#554200",
+                  "on-primary-fixed": "#001e2c",
+                  "on-background": "#dfe1f6",
+                  "on-primary-fixed-variant": "#004c69",
+                  "primary": "#8fd6ff",
+                  "secondary-fixed": "#9cf0ff",
+                  "on-secondary-fixed": "#001f24",
+                  "tertiary-fixed-dim": "#f2c000",
+                  "inverse-primary": "#00668a",
+                  "error-container": "#93000a",
+                  "tertiary-container": "#d9ac00",
+                  "outline": "#87929b",
+                  "surface-dim": "#0f1321",
+                  "on-tertiary": "#3d2f00",
+                  "tertiary-fixed": "#ffe08d"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "gutter": "24px",
+                  "container-padding-mobile": "20px",
+                  "unit": "8px",
+                  "container-padding-desktop": "48px",
+                  "card-gap": "16px"
+          },
+          "fontFamily": {
+                  "body-lg": ["Inter"],
+                  "body-md": ["Inter"],
+                  "display-lg-mobile": ["Sora"],
+                  "stats-num": ["Sora"],
+                  "label-caps": ["Space Mono"],
+                  "headline-md": ["Sora"],
+                  "display-lg": ["Sora"]
+          },
+          "fontSize": {
+                  "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                  "stats-num": ["20px", {"lineHeight": "1", "fontWeight": "600"}],
+                  "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                  "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                  "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .neon-pulse {
+      box-shadow: 0 0 15px rgba(0, 227, 253, 0.4);
+    }
+    .glass-effect {
+      backdrop-filter: blur(20px);
+      background: rgba(15, 19, 33, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .equalizer-bar {
+      width: 4px;
+      background: linear-gradient(to top, #00bfff, #fac700);
+      border-radius: 2px;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- TopNavBar (Shared Component) -->
+<nav class="bg-surface/60 backdrop-blur-xl text-primary font-label-caps text-label-caps docked full-width top-0 sticky border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] flex justify-between items-center w-full px-gutter py-4 z-50">
+<div class="font-display-lg text-headline-md font-extrabold text-primary drop-shadow-[0_0_8px_rgba(143,214,255,0.5)]">
+      Region Explorer
+    </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="/region_explorer/">Explorer</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="/pok_dex_dashboard/">Pokédex</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="/battle_arena_simulator/">Arena</a>
+<a class="text-primary border-b-2 border-primary pb-1 drop-shadow-[0_0_5px_rgba(0,227,253,0.8)]" href="/audio_experience_room/">Media</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined hover:bg-white/5 transition-all duration-300 p-2 rounded-full">notifications</button>
+<img alt="Pokéball profile button" class="w-10 h-10 rounded-full border-2 border-primary-container scale-95 active:scale-90 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-kc4aQ5qI1sgVRHWdvxzJzws57GJiQAPq2dkJiv5DM0JAao5XbLZ1bPktpJLXKSzRP19oIOXfnbiDNpqx6eyx80YuaJfncNWSjjOeoi2ZBkzqfZ0JtJ0tzrhHdCVPSiRGKBEgaurgsgUlnlbqppLCM3vwqNnfnvAc5Eb6gnQ0jCb8VHbBk4pzblQb26sz3XvxpK0wAIXNal-ZfiIwTG3Cj_hrU6-E5WpJqRyTxMm2mfxGtM-q0oOOcXTCkqNXiVU2FN_FWfe3VYah"/>
+</div>
+</nav>
+<div class="flex flex-1 relative">
+<!-- SideNavBar (Shared Component) -->
+<aside class="bg-surface-container-low/80 backdrop-blur-2xl text-secondary-container h-screen w-[280px] fixed left-0 top-0 border-r border-white/5 shadow-2xl hidden lg:flex flex-col h-full py-24 px-4 z-40">
+<div class="mb-12 px-4">
+<h3 class="font-display-lg text-primary text-headline-md">Trainer Ace</h3>
+<p class="font-body-md text-on-surface-variant">Master League</p>
+</div>
+<div class="flex flex-col gap-2 flex-1">
+<a class="flex items-center gap-4 p-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200 translate-x-1 transition-transform" href="/home_pok_mon_region_explorer/">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200" href="/region_explorer/">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-caps text-label-caps">Regions</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200" href="/pok_dex_dashboard/">
+<span class="material-symbols-outlined">charging_station</span>
+<span class="font-label-caps text-label-caps">Pokédex</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200" href="/battle_arena_simulator/">
+<span class="material-symbols-outlined">swords</span>
+<span class="font-label-caps text-label-caps">Arena</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-lg bg-primary-container/20 text-primary-container border-l-4 border-primary-container font-bold" href="/audio_experience_room/">
+<span class="material-symbols-outlined">library_music</span>
+<span class="font-label-caps text-label-caps">Studio</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200" href="/gym_leader_showcase/">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-label-caps text-label-caps">Gyms</span>
+</a>
+</div>
+<div class="mt-auto space-y-4 px-4 pb-8">
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-xl font-bold hover:brightness-110 transition-all">
+          Enter Battle
+        </button>
+<div class="flex flex-col gap-2 pt-4 border-t border-white/5">
+<a class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="/about_support_hub/">
+<span class="material-symbols-outlined text-sm">info</span>
+<span class="text-[10px] font-label-caps">About</span>
+</a>
+<a class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="/about_support_hub/">
+<span class="material-symbols-outlined text-sm">contact_support</span>
+<span class="text-[10px] font-label-caps">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-[280px] p-container-padding-mobile md:p-container-padding-desktop">
+<!-- Hero Section / Equalizer Header -->
+<section class="relative mb-12 rounded-[2rem] overflow-hidden glass-effect p-8 flex flex-col md:flex-row items-center gap-10">
+<div class="relative group">
+<div class="absolute -inset-4 bg-gradient-to-r from-primary to-secondary opacity-30 blur-2xl group-hover:opacity-50 transition-opacity"></div>
+<img class="w-64 h-64 md:w-80 md:h-80 rounded-2xl object-cover relative z-10 shadow-2xl border border-white/20" data-alt="A futuristic, hyper-realistic glassmorphic vinyl record floating in a void of neon cyan and deep violet particle clouds. The lighting is cinematic with high-contrast glowing edges and crystalline reflections that evoke a sense of advanced audio technology and interstellar discovery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxXoEQgLLYw1VGydF__aPzkIaS6PTUKeEvfDihZCN40Elf0mAOYlajo_0xUT-39QPimytc5meOHJK1pzGTrLWsioEpRmqZGX4iHz-HN8Kp8zHcE-m6aPf-n4qbH6yrNO1DYB1H3CTtc7VPKAAGlhCPJvlwkZ_PSuKUlYBfcjWx4a6i_WpAhqmIn0L4CeHqldnB0fEL5q-ENSS4vTUNIkPTfW6JzCVaCvmZ0Is5BCko02h7zQqYfqkfTfBfootYQurX8h_Qh-bDSfzd"/>
+<div class="absolute bottom-4 right-4 z-20 bg-primary-container/90 text-on-primary-container px-4 py-1 rounded-full font-label-caps text-[10px] backdrop-blur-md">
+            HI-RES AUDIO
+          </div>
+</div>
+<div class="flex-1 text-center md:text-left z-10">
+<span class="font-label-caps text-tertiary text-label-caps tracking-widest mb-4 block">NOW BROADCASTING</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">Eon Flute Melodies</h1>
+<p class="text-on-surface-variant font-body-lg mb-8 max-w-xl">A panoramic auditory journey across the Hoenn region skies. Experience the ethereal resonance of the Latios and Latias themes in full 32-bit depth.</p>
+<!-- Equalizer Animation Simulation -->
+<div class="flex items-end gap-1 h-12 mb-8 justify-center md:justify-start">
+<div class="equalizer-bar h-1/2"></div>
+<div class="equalizer-bar h-3/4"></div>
+<div class="equalizer-bar h-full"></div>
+<div class="equalizer-bar h-2/3"></div>
+<div class="equalizer-bar h-4/5"></div>
+<div class="equalizer-bar h-1/2"></div>
+<div class="equalizer-bar h-3/4"></div>
+<div class="equalizer-bar h-full"></div>
+<div class="equalizer-bar h-2/3"></div>
+<div class="equalizer-bar h-4/5"></div>
+<div class="equalizer-bar h-1/2"></div>
+<div class="equalizer-bar h-3/4"></div>
+</div>
+<div class="flex flex-wrap justify-center md:justify-start gap-4">
+<button class="bg-primary-container text-on-primary-container px-8 py-3 rounded-full font-bold flex items-center gap-2 hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(0,191,255,0.4)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+              Play Stream
+            </button>
+<button class="border border-outline text-on-surface px-8 py-3 rounded-full font-bold flex items-center gap-2 hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined">add</span>
+              Add to Queue
+            </button>
+</div>
+</div>
+</section>
+<!-- Bento Grid Experience -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-card-gap">
+<!-- Playlist: Battle Themes -->
+<div class="md:col-span-8 glass-effect rounded-[2rem] p-8">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-headline-md flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-container">swords</span>
+              Battle Anthems
+            </h2>
+<button class="text-primary font-label-caps text-label-caps hover:underline transition-all">VIEW ALL</button>
+</div>
+<div class="space-y-2">
+<!-- Playlist Item -->
+<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center relative">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:hidden">music_note</span>
+<span class="material-symbols-outlined text-primary hidden group-hover:block" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-on-surface">Cynthia Encounter (Piano Remix)</p>
+<p class="text-sm text-on-surface-variant">Sinnoh Archives • 03:42</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">favorite</span>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+</div>
+<!-- Playlist Item -->
+<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:hidden">music_note</span>
+<span class="material-symbols-outlined text-primary hidden group-hover:block" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-on-surface">Ghetsis Theme (Orchestral)</p>
+<p class="text-sm text-on-surface-variant">Unova Depths • 04:15</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-primary transition-colors" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+</div>
+<!-- Playlist Item -->
+<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:hidden">music_note</span>
+<span class="material-symbols-outlined text-primary hidden group-hover:block" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-on-surface">Red's Theme (Summit Mix)</p>
+<p class="text-sm text-on-surface-variant">Mt. Silver Peaks • 05:01</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">favorite</span>
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Cry Sound Board -->
+<div class="md:col-span-4 flex flex-col gap-card-gap">
+<div class="glass-effect rounded-[2rem] p-6 flex-1">
+<h3 class="font-label-caps text-label-caps text-tertiary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">settings_voice</span>
+              INSTANT CRY BOARD
+            </h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-primary/20 hover:border-primary transition-all border border-white/5 group">
+<div class="w-12 h-12 rounded-full overflow-hidden mb-1">
+<img class="w-full h-full object-cover" data-alt="A highly detailed close-up of a Pikachu-inspired creature with realistic fur textures and electric sparks dancing around its cheeks. The lighting is cinematic with a strong blue and yellow neon contrast against a dark, tech-inspired background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiSFjkYJevm-fd26pE7fwsGb89WNoJCqOHUKW08g2dF1oj4r1N4m-iprL-TijKghRwtGcra0swkMrPB4uJQOOanOah7aDpi74ARlwX3kZUNtI-KmoeceuiCmjxXJu6pPx00nJknltbRLH8EDb63pK2pn9kYlrBoB6xanFjEKWuLcgN55cPapR1OnrEABWKECBe2mwTFKBAhCQfwR5oQpwfMM1ic6KPol8nBymr_VCLpb-B4XQ44cIzTzs-cosphVxEQ_jE8GLlh6B-"/>
+</div>
+<span class="text-[10px] font-bold text-on-surface">PIKACHU</span>
+<span class="material-symbols-outlined text-primary group-active:scale-125 transition-transform">volume_up</span>
+</button>
+<button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-secondary/20 hover:border-secondary transition-all border border-white/5 group">
+<div class="w-12 h-12 rounded-full overflow-hidden mb-1">
+<img class="w-full h-full object-cover" data-alt="A stylized, glowing psychic creature floating in a star-filled nebula. The creature is translucent with pink and purple hues, and the surrounding environment is filled with cosmic energy and floating crystals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0zBl8HYVxrToJXPleSo1dki0ZOJxnyOk2NEzXL5o2oy6gApumX6Qx48dJ4_hhqrYmEKNe40PHjHdsiuHCZjokRcX7wW5k9kt9jbJz-CCUZGIrda6HjP7y-5vXkFT2XE3rVnZMXY73iF1rNX0oU6MdEGm0n77XIPs6prk-MBXy7e2UyE5PmOOIblwDq3ybyZKYh9l4GgFz3r4lTNRLj0nOa1-oYHaexXVjHr5r38t29bbUxxTwAxbjQCOLRhdYmsN2jYpULknvxNLA"/>
+</div>
+<span class="text-[10px] font-bold text-on-surface">MEW</span>
+<span class="material-symbols-outlined text-secondary group-active:scale-125 transition-transform">volume_up</span>
+</button>
+<button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-error/20 hover:border-error transition-all border border-white/5 group">
+<div class="w-12 h-12 rounded-full overflow-hidden mb-1">
+<img class="w-full h-full object-cover" data-alt="A majestic fire-breathing dragon creature standing atop a volcanic cliff. The lighting is dramatic, dominated by the fiery glow of lava and orange embers against a moonlit sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbOOXVXAJMu1sEY4_ivY-TO2RDU4O5dvhnAyklansJ5iR8pN0hxGIwyIeOSuITo4Ytg8KWrnGwJaZoPRLfONsMrB_0SLWmVjil8ogQXtVB9Qd59X64SxkA-7Fnj8U30jB5avBBsIsM63tihDietXJTdw26df0cFeQZC3x2EV919IIUlO3WZuIo4S-Z83yJs9G2SHjLNtvUSFt2roikpAkGTtgc9X4SAiHIk7ZT7cMc-tiTtdyXVfLdMx8gvzW3buDy_SbSi7pdBeYI"/>
+</div>
+<span class="text-[10px] font-bold text-on-surface">CHARIZARD</span>
+<span class="material-symbols-outlined text-error group-active:scale-125 transition-transform">volume_up</span>
+</button>
+<button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-tertiary/20 hover:border-tertiary transition-all border border-white/5 group">
+<div class="w-12 h-12 rounded-full overflow-hidden mb-1">
+<img class="w-full h-full object-cover" data-alt="A sleek, dark legendary creature with glowing red patterns on its body, standing in a futuristic rain-slicked city. The atmosphere is heavy with atmosphere, neon lights reflecting on the wet pavement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpMSBWM2fY4q1T1Dxm__U7F5Soq_c2AVupG3q8MFGAsfv1kfz5-0n86BPkmZ6OYLT9enoAJQZbld4PTrJ8ZzuotjAxcPd-U24Y5482NKcnwszr7cGBF4dMEhsqcxVLt5yXYkDaf5ecvoqZoXn8OzyTb3jfeb4lG4I0_cyfoO_Zc6H0r4SaE-Mplg_H2ykZg0m1SQSlIpGXFEpSnycoTIq01VXHZfpcw2imupof3QZNXUOtHZnBXunJDD0fss8iFWisBNTNrE5X2Pgn"/>
+</div>
+<span class="text-[10px] font-bold text-on-surface">DARKRAI</span>
+<span class="material-symbols-outlined text-tertiary group-active:scale-125 transition-transform">volume_up</span>
+</button>
+</div>
+</div>
+<!-- Quick Controls Widget -->
+<div class="glass-effect rounded-[2rem] p-6 bg-gradient-to-br from-primary/10 to-transparent">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-2 h-2 rounded-full bg-primary neon-pulse animate-pulse"></div>
+<span class="font-label-caps text-[10px]">SYSTEM STATUS: OPTIMAL</span>
+</div>
+<div class="flex justify-between items-center">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors">shuffle</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors">repeat</button>
+<div class="w-[1px] h-4 bg-white/10"></div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors">equalizer</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors">cast</button>
+</div>
+</div>
+</div>
+<!-- Regional Ambience (Wide Bento) -->
+<div class="md:col-span-12 glass-effect rounded-[2rem] p-8 overflow-hidden">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div>
+<h2 class="font-headline-md text-headline-md text-secondary">Region Atmos</h2>
+<p class="text-on-surface-variant">Ambient environmental textures for deep focus.</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-white/5 p-2 rounded-lg hover:bg-white/10 transition-all"><span class="material-symbols-outlined">grid_view</span></button>
+<button class="bg-white/5 p-2 rounded-lg hover:bg-white/10 transition-all"><span class="material-symbols-outlined">view_list</span></button>
+</div>
+</div>
+<div class="flex gap-6 overflow-x-auto pb-4 hide-scrollbar">
+<!-- Region Card -->
+<div class="min-w-[280px] group cursor-pointer">
+<div class="relative rounded-2xl overflow-hidden mb-4 h-48 border border-white/10 transition-all group-hover:scale-105">
+<img class="w-full h-full object-cover" data-alt="A tranquil, misty forest path at dawn with soft golden light filtering through ancient trees. The style is painterly and atmospheric, with subtle particle effects suggesting forest spores and morning dew in a high-fidelity fantasy game world." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkNYGVDQeHyNtDvmyWqPVSysyps2NdzXaNeaSn0SAm-ZiXRjqPXEYmc7NkEEc3Gl6ar6kMCKHsHK9a8g65NhtpLaEf--GNyJRhONcaFr8_syMTsN6WPb0kFQNVYqoABn5zPtJQaHnKZVeMa2fOVjQLF1wwCOqsRvB5Zgt3dpc-I0u3JEsHIvh6Nfg7vDP8g3NeAjIOaBO7FMbMGdrRHlDTjd8Rb53BVQdIDszAqT41OfazjTlYJVDqNhgDsD9LmdbGfM3Uo3v97Jy_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="font-label-caps text-xs text-primary">KANTO</span>
+<p class="font-bold text-white">Viridian Forest Wind</p>
+</div>
+</div>
+</div>
+<!-- Region Card -->
+<div class="min-w-[280px] group cursor-pointer">
+<div class="relative rounded-2xl overflow-hidden mb-4 h-48 border border-white/10 transition-all group-hover:scale-105">
+<img class="w-full h-full object-cover" data-alt="A stunning tropical coastline at dusk with bioluminescent waves gently lapping against white sand. The sky is a deep indigo filled with constellations, creating a serene and magical island atmosphere inspired by Alola's natural beauty." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwPGiii0_4ZicZ1vfSZn5Jupob2nl0XZqfeGZe8f6FPmB7hNUqX5soDbPqN6lmKfKPZT7HLcLKvHGXBsoh6jUFAsh5rR_qkrNA3yBpsTcR2PvwQEYe4hG0M2z8s77UujeB1i7l7f4aBOSjHq3jZpcdubUM0bTlYmVGNnI5f9ew3URu3pXD2ohtnSyBtOL9YS1aWrp8V9HyAS0xt1E3ft-oZoxeSpI00tTp1XujdJd_TC0CpRSVMcPH-UMa7-J78nGn2wNGyan9ALmF"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="font-label-caps text-xs text-secondary">ALOLA</span>
+<p class="font-bold text-white">Melemele Tide</p>
+</div>
+</div>
+</div>
+<!-- Region Card -->
+<div class="min-w-[280px] group cursor-pointer">
+<div class="relative rounded-2xl overflow-hidden mb-4 h-48 border border-white/10 transition-all group-hover:scale-105">
+<img class="w-full h-full object-cover" data-alt="A snowy mountain peak towering above a sea of clouds, illuminated by the cold, brilliant light of a winter sun. The scene is crisp and high-definition, capturing the vast, lonely majesty of Mt. Coronet in the Sinnoh region." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNEOsHUZ7oCIaP0Af4urTfyQHFCjunyaD76caPTGEw0tc3sg6K-vN4Tq4AODDHBnX_Qpu65s76AlflRmO-ulOf95xOXDJAsiyN1RANSGRLSA1M0Cp55j7ahtLdqZzgINa6ykFaFfn4WmbcXfme5tMKgCKxYJw-IomI6SLe_dEg6r70dMuLATj7yiBC1OG-3qOb31vD1Q38Fuek7P0bybOAMc0IurcAkrf0if0F7Y8ldMnGP-7YodUET6CLd-Ic4690qusozqURlxjR"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="font-label-caps text-xs text-tertiary">SINNOH</span>
+<p class="font-bold text-white">Mt. Coronet Gale</p>
+</div>
+</div>
+</div>
+<!-- Region Card -->
+<div class="min-w-[280px] group cursor-pointer">
+<div class="relative rounded-2xl overflow-hidden mb-4 h-48 border border-white/10 transition-all group-hover:scale-105">
+<img class="w-full h-full object-cover" data-alt="A mystical lake hidden deep within a canyon, reflecting a vibrant purple sunset. The water is perfectly still, mirroring the surrounding steep cliffs and ancient stone ruins in a cinematic, high-contrast digital art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOz_icrGoWo07wrupTh6ESixFyi26SVV6jSKO6Mcj1L_Fi_5fZ2D6_IfheFLuVeAW7XKbN2NEnl5_bf0Hb6HNaGApETBSvdsvmGO-BzWDWXtb-XpJ7mOdCSc_zCH16_KK0DbC-0--fzT_mcfDZPsnV86mvAECMALoPWB_QJkdmmHt1aeN3mOPS7UhoSW27canS4Hh4DZi_shen3iOLkuiIwC5pwKILFyvljDtszKLKnyYWxFwMekzQuQxlsJM4SNodfFZSByZ12Ozr"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="font-label-caps text-xs text-primary">JOHTO</span>
+<p class="font-bold text-white">Lake of Rage Rain</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-12 px-gutter grid grid-cols-1 md:grid-cols-2 gap-card-gap mt-auto">
+<div class="flex flex-col gap-4">
+<div class="font-display-lg text-primary-fixed-dim text-headline-md font-extrabold uppercase">
+        POKÉMON REGION EXPLORER
+      </div>
+<p class="text-on-surface-variant font-body-md max-w-sm">
+        Advanced multimedia interface for Master League Trainers. Synchronize your journey with the sounds of the Pokémon world.
+      </p>
+<p class="text-on-surface-variant text-[10px] font-label-caps tracking-widest opacity-80 mt-4">
+        © 2024 POKÉMON REGION EXPLORER. PROJECT EEVEE-01.
+      </p>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="flex flex-col gap-3">
+<h4 class="font-label-caps text-label-caps text-primary mb-2">QUICK ACCESS</h4>
+<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Archives</a>
+<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Research Hub</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-label-caps text-label-caps text-primary mb-2">PROTOCOL</h4>
+<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Protocol</a>
+<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<!-- Floating Player Control (Mobile/Overlay Style) -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] md:w-[600px] glass-effect rounded-full px-6 py-4 flex items-center gap-4 z-50 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-primary/20">
+<div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 animate-spin-slow">
+<img class="w-full h-full object-cover" data-alt="Floating audio icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa1wQ7fJ7NleMgpDjbeuDRUJIjXVtTG9CZ5s7580U3TF5pb5W_evcW2tNhbdkqjp0jjEgMMexaSCffmL5JhZ8UBBB1Z4HMbqxEJut9qv04D3saear5vXzg-0A45SqgymI76V3aTuomq_6nwwnSPVtZvEwjLrORGd35CJKoQJm5g6fwA-ryNpZTLtZ5Cn1KL2MFDxDkxYNa_rot1UZtw3W0ZBdl6hsxUPu3lnCOqXsPFfv9kVKBHL5A2ysXLIVtOXv7TI4ZkxMy61Ls"/>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-bold text-white text-sm truncate">Eon Flute Melodies</p>
+<p class="text-[10px] text-primary truncate font-label-caps">HOENN RADIO • LIVE</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-on-surface hover:text-primary p-2">skip_previous</button>
+<button class="w-10 h-10 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center hover:scale-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button class="material-symbols-outlined text-on-surface hover:text-primary p-2">skip_next</button>
+</div>
+<div class="hidden md:flex flex-col flex-1 max-w-[120px] gap-1 ml-4">
+<div class="flex justify-between text-[8px] font-label-caps text-on-surface-variant">
+<span>02:45</span>
+<span>04:12</span>
+</div>
+<div class="h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="w-[60%] h-full bg-primary shadow-[0_0_8px_#8fd6ff]"></div>
+</div>
+</div>
+</div>
+</body></html>

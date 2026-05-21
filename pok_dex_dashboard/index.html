@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Region Explorer | Premium Pokédex</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@700;800&amp;family=Space+Mono:wght@700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "on-primary": "#003549",
+                "primary-container": "#00bfff",
+                "surface-tint": "#7ad0ff",
+                "on-surface-variant": "#bcc8d1",
+                "outline-variant": "#3d4850",
+                "primary-fixed": "#c3e8ff",
+                "on-error-container": "#ffdad6",
+                "on-secondary-fixed-variant": "#004f58",
+                "background": "#0f1321",
+                "on-secondary": "#00363d",
+                "secondary": "#bdf4ff",
+                "on-error": "#690005",
+                "primary-fixed-dim": "#7ad0ff",
+                "on-tertiary-fixed-variant": "#584400",
+                "surface-variant": "#303444",
+                "secondary-fixed-dim": "#00daf3",
+                "surface-container-highest": "#303444",
+                "surface-container-lowest": "#0a0d1c",
+                "inverse-on-surface": "#2c303f",
+                "surface-container-high": "#262939",
+                "error": "#ffb4ab",
+                "on-tertiary-fixed": "#241a00",
+                "on-primary-container": "#004a65",
+                "surface-bright": "#353849",
+                "on-surface": "#dfe1f6",
+                "surface": "#0f1321",
+                "secondary-container": "#00e3fd",
+                "tertiary": "#fac700",
+                "on-secondary-container": "#00616d",
+                "surface-container": "#1b1f2e",
+                "surface-container-low": "#171b2a",
+                "inverse-surface": "#dfe1f6",
+                "on-tertiary-container": "#554200",
+                "on-primary-fixed": "#001e2c",
+                "on-background": "#dfe1f6",
+                "on-primary-fixed-variant": "#004c69",
+                "primary": "#8fd6ff",
+                "secondary-fixed": "#9cf0ff",
+                "on-secondary-fixed": "#001f24",
+                "tertiary-fixed-dim": "#f2c000",
+                "inverse-primary": "#00668a",
+                "error-container": "#93000a",
+                "tertiary-container": "#d9ac00",
+                "outline": "#87929b",
+                "surface-dim": "#0f1321",
+                "on-tertiary": "#3d2f00",
+                "tertiary-fixed": "#ffe08d"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "gutter": "24px",
+                "container-padding-mobile": "20px",
+                "unit": "8px",
+                "container-padding-desktop": "48px",
+                "card-gap": "16px"
+              },
+              "fontFamily": {
+                "body-lg": ["Inter"],
+                "body-md": ["Inter"],
+                "display-lg-mobile": ["Sora"],
+                "stats-num": ["Sora"],
+                "label-caps": ["Space Mono"],
+                "headline-md": ["Sora"],
+                "display-lg": ["Sora"]
+              },
+              "fontSize": {
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                "stats-num": ["20px", {"lineHeight": "1", "fontWeight": "600"}],
+                "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background: rgba(27, 31, 46, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow-primary:hover {
+            box-shadow: 0 0 20px rgba(143, 214, 255, 0.4);
+            border-color: #8fd6ff;
+        }
+        .energy-stripe {
+            background: linear-gradient(90deg, rgba(0, 191, 255, 0) 0%, rgba(0, 191, 255, 0.5) 50%, rgba(0, 191, 255, 0) 100%);
+            background-size: 200% 100%;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary/30 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] docked full-width top-0 sticky flex justify-between items-center w-full px-gutter py-4 z-50">
+<div class="flex items-center gap-6">
+<span class="font-display-lg text-headline-md font-extrabold text-primary drop-shadow-[0_0_8px_rgba(143,214,255,0.5)]">Region Explorer</span>
+<nav class="hidden lg:flex items-center gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors hover:bg-white/5 p-2 rounded-lg" href="/region_explorer/">Explorer</a>
+<a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1 drop-shadow-[0_0_5px_rgba(0,227,253,0.8)]" href="/pok_dex_dashboard/">Pokédex</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors hover:bg-white/5 p-2 rounded-lg" href="/battle_arena_simulator/">Arena</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors hover:bg-white/5 p-2 rounded-lg" href="/multimedia_gallery/">Media</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container-high/50 border border-outline-variant rounded-full px-10 py-2 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all w-64" placeholder="Search Database..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-white/5 rounded-full transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden hover:scale-105 transition-transform cursor-pointer">
+<img alt="Pokéball profile button" class="w-full h-full object-cover" data-alt="A stylized digital avatar of a futuristic Pokémon Trainer with glowing blue accents on their visor and jacket. The character has a confident expression, set against a dark tech-inspired background with subtle hexagonal patterns and neon highlights in cyan and navy blue." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqnxCnRgYdwfDI5CQ0w-gF91RLk1x3rry6Ld_KP3g3QctQWsy0XxNc3v5xSlUW_sYi2ldepSPSMUhf9AcWIDIoFW967-lWz_sh07lrHaY5v5y173DeY7tG8a52SDVP1yD9pH-p8o9r1pBFyZCTNMjl_WWVobqj12ZjHuZIaT1PHglCmpv7c1lsFfF9YubgPuyzytrrBAzN936afiSOzSnzRdmvVqKv903LT0ssJzDooJhfEhYhUJItp4Ot2M5ng1biCFqfpkQTBx7G"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Side Navigation (Web) -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-80px)] w-[280px] bg-surface-container-low/80 backdrop-blur-2xl border-r border-white/5 shadow-2xl py-8 px-4 overflow-y-auto">
+<div class="px-4 mb-8">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-on-primary">military_tech</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md leading-tight text-primary">Trainer Ace</p>
+<p class="font-label-caps text-label-caps text-secondary-container">Master League</p>
+</div>
+</div>
+<button class="w-full py-3 bg-primary-container/20 text-primary-container border border-primary-container/30 rounded-xl font-bold font-label-caps text-label-caps hover:bg-primary-container/40 transition-all scale-95 active:scale-90">Enter Battle</button>
+</div>
+<nav class="space-y-1 flex-1">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/home_pok_mon_region_explorer/">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/region_explorer/">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-caps text-label-caps">Regions</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl bg-primary-container/20 text-primary-container border-l-4 border-primary-container font-bold translate-x-1 transition-transform" href="/pok_dex_dashboard/">
+<span class="material-symbols-outlined">charging_station</span>
+<span class="font-label-caps text-label-caps">Pokédex</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/battle_arena_simulator/">
+<span class="material-symbols-outlined">swords</span>
+<span class="font-label-caps text-label-caps">Arena</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/audio_experience_room/">
+<span class="material-symbols-outlined">library_music</span>
+<span class="font-label-caps text-label-caps">Studio</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/gym_leader_showcase/">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-label-caps text-label-caps">Gyms</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-white/5 pt-6 space-y-1">
+<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-tertiary transition-all duration-200" href="/about_support_hub/">
+<span class="material-symbols-outlined">info</span>
+<span class="font-label-caps text-label-caps">About</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-tertiary transition-all duration-200" href="/about_support_hub/">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto px-container-padding-mobile lg:px-container-padding-desktop py-8 bg-background relative">
+<!-- HUD Header Section -->
+<section class="max-w-7xl mx-auto mb-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-10">
+<div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 drop-shadow-sm">Advanced Database</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Accessing encrypted files for Global Species Registry. Current sector: Kanto-Galar Multi-link.</p>
+</div>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 bg-surface-container-highest px-6 py-3 rounded-full text-on-surface hover:bg-primary/20 hover:text-primary transition-all border border-outline-variant">
+<span class="material-symbols-outlined">filter_list</span>
+<span class="font-label-caps text-label-caps">Filter Protocol</span>
+</button>
+<button class="flex items-center gap-2 bg-primary px-8 py-3 rounded-full text-on-primary font-bold hover:brightness-110 shadow-lg shadow-primary/20 transition-all">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-label-caps text-label-caps">Sync Local</span>
+</button>
+</div>
+</div>
+<!-- Bento Filters -->
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-card-gap">
+<div class="glass-panel p-4 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface-variant transition-all border-l-4 border-error">
+<span class="material-symbols-outlined text-error text-3xl">local_fire_department</span>
+<span class="font-label-caps text-label-caps">Fire</span>
+</div>
+<div class="glass-panel p-4 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface-variant transition-all border-l-4 border-primary">
+<span class="material-symbols-outlined text-primary text-3xl">water_drop</span>
+<span class="font-label-caps text-label-caps">Water</span>
+</div>
+<div class="glass-panel p-4 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface-variant transition-all border-l-4 border-tertiary">
+<span class="material-symbols-outlined text-tertiary text-3xl">bolt</span>
+<span class="font-label-caps text-label-caps">Electric</span>
+</div>
+<div class="glass-panel p-4 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface-variant transition-all border-l-4 border-green-400">
+<span class="material-symbols-outlined text-green-400 text-3xl">eco</span>
+<span class="font-label-caps text-label-caps">Grass</span>
+</div>
+<div class="glass-panel p-4 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface-variant transition-all border-l-4 border-purple-500">
+<span class="material-symbols-outlined text-purple-500 text-3xl">psychology</span>
+<span class="font-label-caps text-label-caps">Psychic</span>
+</div>
+<div class="glass-panel p-4 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-surface-variant transition-all border-l-4 border-amber-800">
+<span class="material-symbols-outlined text-amber-800 text-3xl">landslide</span>
+<span class="font-label-caps text-label-caps">Ground</span>
+</div>
+</div>
+</section>
+<!-- Pokédex Grid -->
+<section class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-12">
+<!-- Pokemon Card 1 -->
+<article class="perspective-1000 group">
+<div class="glass-panel p-6 rounded-2xl relative transition-all duration-500 group-hover:scale-[1.03] neon-glow-primary overflow-hidden border-t border-primary/20">
+<div class="absolute top-0 right-0 p-4 font-label-caps text-label-caps text-on-surface-variant opacity-40">#0006</div>
+<div class="mb-6 relative h-48 flex items-center justify-center">
+<div class="absolute inset-0 bg-error/10 rounded-full blur-3xl group-hover:bg-error/20 transition-all"></div>
+<img alt="Charizard" class="relative z-10 w-full h-full object-contain drop-shadow-[0_20px_20px_rgba(255,100,0,0.4)]" data-alt="A powerful, cinematic illustration of Charizard in a futuristic cybernetic laboratory. The dragon-like Pokemon is standing majestically, surrounded by holographic data screens and cool blue laboratory lights. Wisps of intense orange fire emanate from its tail, casting dynamic shadows. The style is hyper-detailed digital art with high-contrast lighting and a dark, atmospheric sci-fi mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh-vfbP3LB3Us8V5j6HWCtEewk1LKEVJQnM_aGGVo3WPocF9RIXidulhROwGenUjJa_a_EJRuyq8EtzmXa5PwFkSLK7bVSIzla52zJaMm6eLLdbxdg7MXkiyNx7NxtAVeOHJy5ZWBgWtx8sNX9umdlIcE_1gDcyw3lqf_lzFVv7RnqWHnEYetHMtau33K5hffUYwfuJQxTJerLn_dK1Gg1Oy14j6yEvqF62Op1z-kT2q7o5QSlmnuxlffF-DBGv4DIuVEeucq03UBQ"/>
+</div>
+<div class="mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Charizard</h3>
+<div class="flex gap-2">
+<span class="bg-error/20 text-error px-3 py-1 rounded-md font-label-caps text-[10px] border border-error/30">FIRE</span>
+<span class="bg-primary/20 text-primary px-3 py-1 rounded-md font-label-caps text-[10px] border border-primary/30">FLYING</span>
+</div>
+</div>
+<div class="space-y-4 mb-6">
+<div>
+<div class="flex justify-between font-label-caps text-[10px] text-on-surface-variant mb-1">
+<span>HP</span>
+<span>78/78</span>
+</div>
+<div class="h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-error relative">
+<div class="energy-stripe absolute inset-0 opacity-50"></div>
+</div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-caps text-[10px] text-on-surface-variant mb-1">
+<span>XP</span>
+<span>10,240 / 12,000</span>
+</div>
+<div class="h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%] relative">
+<div class="energy-stripe absolute inset-0 opacity-50"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-white/5 pt-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-xs">conversion_path</span>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-xs">bolt</span>
+</div>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">EVO STAGE 3</span>
+</div>
+</div>
+</article>
+<!-- Pokemon Card 2 -->
+<article class="perspective-1000 group">
+<div class="glass-panel p-6 rounded-2xl relative transition-all duration-500 group-hover:scale-[1.03] neon-glow-primary overflow-hidden border-t border-primary-container/20">
+<div class="absolute top-0 right-0 p-4 font-label-caps text-label-caps text-on-surface-variant opacity-40">#0009</div>
+<div class="mb-6 relative h-48 flex items-center justify-center">
+<div class="absolute inset-0 bg-primary-container/10 rounded-full blur-3xl"></div>
+<img alt="Blastoise" class="relative z-10 w-full h-full object-contain drop-shadow-[0_20px_20px_rgba(0,191,255,0.4)]" data-alt="A heavy, mechanical-looking Blastoise designed with futuristic armor plates and glowing neon cyan power cells. It stands on a rain-slicked urban street at night, with purple and blue neon signs reflecting on its shell. The water cannons are charging with bright blue energy. High-production cinematic style, sharp focus, 8k resolution, cyberpunk aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz9D4Ac01Nyz9IwJzpW0dsfhHENoKgCnfgzTSMgUBqInGou0yf2o0ZwNSlHm7unB1YsZaZkcDQ7N9pd3FXDVtIPAbb7FQklScPWCrZchDSY6w-VJtIxlmXnJqZVyMaAaFP-Ay-z7VeO2op_GS-VO7Uy0jV73h0b8KcujZlT6f37n9rFz4AusHccfK6btFOhFEpU6WwteS6sviUEHA044vfX49SlIJIDOZlo5jXegxCKMB928p3Ct7b7yXzhleMYxaMIBI-hXGO7I66"/>
+</div>
+<div class="mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Blastoise</h3>
+<div class="flex gap-2">
+<span class="bg-primary-container/20 text-primary-container px-3 py-1 rounded-md font-label-caps text-[10px] border border-primary-container/30">WATER</span>
+</div>
+</div>
+<div class="space-y-4 mb-6">
+<div>
+<div class="flex justify-between font-label-caps text-[10px] text-on-surface-variant mb-1">
+<span>HP</span>
+<span>79/79</span>
+</div>
+<div class="h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container relative">
+<div class="energy-stripe absolute inset-0 opacity-50"></div>
+</div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-caps text-[10px] text-on-surface-variant mb-1">
+<span>XP</span>
+<span>15,100 / 18,000</span>
+</div>
+<div class="h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[70%] relative">
+<div class="energy-stripe absolute inset-0 opacity-50"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-white/5 pt-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-xs">shield</span>
+</div>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">EVO STAGE 3</span>
+</div>
+</div>
+</article>
+<!-- Skeleton Loader 1 -->
+<div class="glass-panel p-6 rounded-2xl animate-pulse flex flex-col">
+<div class="w-full h-48 bg-surface-container-highest rounded-xl mb-6"></div>
+<div class="w-1/2 h-6 bg-surface-container-highest rounded-full mb-4"></div>
+<div class="flex gap-2 mb-6">
+<div class="w-12 h-4 bg-surface-container-highest rounded"></div>
+<div class="w-12 h-4 bg-surface-container-highest rounded"></div>
+</div>
+<div class="space-y-4 mb-6">
+<div class="w-full h-2 bg-surface-container-highest rounded"></div>
+<div class="w-full h-2 bg-surface-container-highest rounded"></div>
+</div>
+<div class="mt-auto border-t border-white/5 pt-4 flex justify-between">
+<div class="w-20 h-4 bg-surface-container-highest rounded"></div>
+</div>
+</div>
+<!-- Skeleton Loader 2 -->
+<div class="glass-panel p-6 rounded-2xl animate-pulse flex flex-col">
+<div class="w-full h-48 bg-surface-container-highest rounded-xl mb-6"></div>
+<div class="w-1/2 h-6 bg-surface-container-highest rounded-full mb-4"></div>
+<div class="flex gap-2 mb-6">
+<div class="w-12 h-4 bg-surface-container-highest rounded"></div>
+</div>
+<div class="space-y-4 mb-6">
+<div class="w-full h-2 bg-surface-container-highest rounded"></div>
+<div class="w-full h-2 bg-surface-container-highest rounded"></div>
+</div>
+<div class="mt-auto border-t border-white/5 pt-4 flex justify-between">
+<div class="w-20 h-4 bg-surface-container-highest rounded"></div>
+</div>
+</div>
+</section>
+<!-- Empty Search State -->
+<section class="max-w-7xl mx-auto py-20 flex flex-col items-center justify-center text-center opacity-40">
+<span class="material-symbols-outlined text-9xl mb-6 text-outline">search_off</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Signal Lost</h2>
+<p class="font-body-lg text-body-lg max-w-md">No species match your current filter parameters. Adjust your frequency or expand search radius.</p>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-12 px-gutter grid grid-cols-1 md:grid-cols-2 gap-card-gap mt-auto">
+<div class="flex flex-col gap-4">
+<span class="font-display-lg text-primary-fixed-dim text-headline-md">REGION EXPLORER</span>
+<p class="font-label-caps text-label-caps text-on-surface-variant">© 2024 POKÉMON REGION EXPLORER. PROJECT EEVEE-01.</p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4 md:justify-end items-center">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Archives</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Research Hub</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Protocol</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+</div>
+</footer>
+<!-- FAB -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-[0_8px_32px_rgba(143,214,255,0.4)] hover:scale-110 active:scale-95 transition-transform z-50 lg:hidden">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</body></html>

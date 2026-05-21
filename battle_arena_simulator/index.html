@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Region Explorer | Battle Arena</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@600;700;800&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background: rgba(48, 52, 68, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-border-cyan {
+            box-shadow: 0 0 15px rgba(0, 227, 253, 0.3), inset 0 0 5px rgba(0, 227, 253, 0.2);
+        }
+        .energy-bar-glow {
+            box-shadow: 0 0 12px currentColor;
+        }
+        body {
+            background-color: #0f1321;
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(0, 191, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(250, 199, 0, 0.05) 0%, transparent 50%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#003549",
+                        "primary-container": "#00bfff",
+                        "surface-tint": "#7ad0ff",
+                        "on-surface-variant": "#bcc8d1",
+                        "outline-variant": "#3d4850",
+                        "primary-fixed": "#c3e8ff",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "background": "#0f1321",
+                        "on-secondary": "#00363d",
+                        "secondary": "#bdf4ff",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#7ad0ff",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "surface-variant": "#303444",
+                        "secondary-fixed-dim": "#00daf3",
+                        "surface-container-highest": "#303444",
+                        "surface-container-lowest": "#0a0d1c",
+                        "inverse-on-surface": "#2c303f",
+                        "surface-container-high": "#262939",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-primary-container": "#004a65",
+                        "surface-bright": "#353849",
+                        "on-surface": "#dfe1f6",
+                        "surface": "#0f1321",
+                        "secondary-container": "#00e3fd",
+                        "tertiary": "#fac700",
+                        "on-secondary-container": "#00616d",
+                        "surface-container": "#1b1f2e",
+                        "surface-container-low": "#171b2a",
+                        "inverse-surface": "#dfe1f6",
+                        "on-tertiary-container": "#554200",
+                        "on-primary-fixed": "#001e2c",
+                        "on-background": "#dfe1f6",
+                        "on-primary-fixed-variant": "#004c69",
+                        "primary": "#8fd6ff",
+                        "secondary-fixed": "#9cf0ff",
+                        "on-secondary-fixed": "#001f24",
+                        "tertiary-fixed-dim": "#f2c000",
+                        "inverse-primary": "#00668a",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#d9ac00",
+                        "outline": "#87929b",
+                        "surface-dim": "#0f1321",
+                        "on-tertiary": "#3d2f00",
+                        "tertiary-fixed": "#ffe08d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-padding-mobile": "20px",
+                        "unit": "8px",
+                        "container-padding-desktop": "48px",
+                        "card-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Sora"],
+                        "stats-num": ["Sora"],
+                        "label-caps": ["Space Mono"],
+                        "headline-md": ["Sora"],
+                        "display-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                        "stats-num": ["20px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="text-on-surface antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface/60 backdrop-blur-xl text-primary font-headline-md text-headline-md docked full-width top-0 sticky border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] z-50">
+<div class="flex justify-between items-center w-full px-gutter py-4">
+<div class="font-display-lg text-headline-md font-extrabold text-primary drop-shadow-[0_0_8px_rgba(143,214,255,0.5)]">
+                Region Explorer
+            </div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps" href="/region_explorer/">Explorer</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps" href="/pok_dex_dashboard/">Pokédex</a>
+<a class="text-primary border-b-2 border-primary pb-1 drop-shadow-[0_0_5px_rgba(0,227,253,0.8)] font-label-caps text-label-caps" href="/battle_arena_simulator/">Arena</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps" href="/multimedia_gallery/">Media</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:bg-white/5 transition-all duration-300 p-2 rounded-full">notifications</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary-container overflow-hidden">
+<img alt="Pokéball profile button" class="w-full h-full object-cover" data-alt="A high-tech digital avatar representation for a professional Pokémon trainer, featuring a stylized Pokeball emblem with glowing neon blue circuitry patterns. The image is set against a dark, tech-focused background with shallow depth of field and vibrant accent lighting in electric blue and cyan. The aesthetic is futuristic and clean." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQjyOxca0FEV3agtmUhaN3bFLwLfUDAcIZFc7_EuXKqP-sct7tN9wbqKmk23cB_7AbPhr4lemJ8-ZZK5DK9Q_r8putmQulxnTL38kUGwru7bkvB1PhJ0wQV1EAzc915j-3zK7euubY8vNNQcg0sAU0Jjaf5IkunmGppw12R_S8E5KKXlVGr5SzYKLAwcq2Qdpmjk_vCVJIPJOlIq8PkNTPDPHAJUY8apEVs-Y5u9BfAk-feTw1BYCuU4FktqeHihhkkio_Kv9mesk8"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-low/80 backdrop-blur-2xl text-secondary-container h-screen w-[280px] fixed left-0 top-0 border-r border-white/5 shadow-2xl hidden lg:flex flex-col h-full py-8 px-4 z-40">
+<div class="mb-12 mt-16 px-4">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-12 h-12 bg-primary-container/20 rounded-lg flex items-center justify-center border border-primary-container/30">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<div>
+<h3 class="font-headline-md text-primary text-body-lg">Trainer Ace</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Master League</p>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-label-caps text-label-caps py-3 rounded-lg hover:shadow-[0_0_15px_rgba(0,191,255,0.4)] transition-all">
+                    Enter Battle
+                </button>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/home_pok_mon_region_explorer/">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/region_explorer/">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-caps text-label-caps">Regions</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/pok_dex_dashboard/">
+<span class="material-symbols-outlined">charging_station</span>
+<span class="font-label-caps text-label-caps">Pokédex</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl bg-primary-container/20 text-primary-container border-l-4 border-primary-container font-bold translate-x-1 transition-transform" href="/battle_arena_simulator/">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">swords</span>
+<span class="font-label-caps text-label-caps">Arena</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/audio_experience_room/">
+<span class="material-symbols-outlined">library_music</span>
+<span class="font-label-caps text-label-caps">Studio</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/gym_leader_showcase/">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-label-caps text-label-caps">Gyms</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-white/5 pt-6 space-y-2">
+<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-tertiary transition-all" href="/about_support_hub/">
+<span class="material-symbols-outlined">info</span>
+<span class="font-label-caps text-label-caps">About</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-tertiary transition-all" href="/about_support_hub/">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 lg:ml-[280px] p-container-padding-mobile md:p-container-padding-desktop">
+<!-- Hero Section / Dynamic VS Section -->
+<section class="relative mb-12 overflow-hidden rounded-3xl h-[500px] flex items-center justify-center">
+<div class="absolute inset-0 z-0">
+<img alt="Arena Stadium" class="w-full h-full object-cover" data-alt="A cinematic, high-production wide shot of a futuristic Pokémon battle arena at night. The stadium is filled with glowing holographic displays and neon cyan architectural lighting. Floating drone cameras hover above a central platform crackling with electric blue energy. The atmosphere is intense and high-stakes, with a deep navy sky and distant structural lights creating a layered sense of depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATpzwRtx_e6xw9V43vtnwkOoajhA1T_gS3LIjO596ZxccLIWChQOS9F6sxyNBIfQ1v1XNH0Ag0_dbPTaj2seKW7da8O90iA-aKhcJPeSMySvk9navqTY9k8w4XTvTAdZ2UvjmP1xmi6vWSg1Hfm-QHsOu5Bq01wbNFq8AwGGT-gyNchb_nYabkZmab1IvxgLfsUw-xtqYZ_Wj53hDkT04f-ADbKBUnWohdZC-xQ-bbKDNs1YLoBzpO-VTFDmCgTQ9zhaPRBFKHlCZx"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full px-gutter grid grid-cols-1 md:grid-cols-3 items-center gap-8">
+<!-- Contender 1 -->
+<div class="flex flex-col items-center md:items-end text-center md:text-right group">
+<div class="w-48 h-48 rounded-full border-4 border-primary-container glass-panel p-2 mb-4 group-hover:scale-105 transition-transform">
+<img alt="Trainer 1" class="w-full h-full object-cover rounded-full" data-alt="A portrait of a futuristic Pokémon trainer wearing advanced tactical gear with glowing blue elements. The trainer has a determined expression and is standing in a neon-lit, tech-focused environment. High-contrast lighting with deep shadows and vibrant cyan highlights characterizes the hyper-modern, cinematic art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzu34fnEwAzfLVHFJ1c4Bu5ln9IlHR6Ehey6cqanOYw1UNyvIGm-_vWMwHOEX1-Eq5316Eu0wYij8RgcXp-r_O0dYQ8Yspc1zBNezGdFcMd7yKh9v-YZ8OuqZLohwfx_33T76o4DmdXO1iZaAJLGyuul-10s8rMk8pKZcToLss4qGKMHq7-jFSYcyYEaD0FH-2vgcMmFTksbTP5L88TPD_uxR5M_DTWJqt6hNfhHZeJCkoI5OvjBzfl-FZFPNKT0K5Nq1v1Wpv0Ruy"/>
+</div>
+<h2 class="font-display-lg text-headline-md text-white">RED</h2>
+<p class="font-label-caps text-label-caps text-primary">Kanto Champion</p>
+</div>
+<!-- VS Divider -->
+<div class="flex flex-col items-center justify-center py-4">
+<div class="relative">
+<div class="absolute inset-0 blur-2xl bg-tertiary/40"></div>
+<div class="relative font-display-lg text-[80px] font-extrabold text-tertiary drop-shadow-[0_0_20px_rgba(250,199,0,0.8)] tracking-tighter italic">VS</div>
+</div>
+<div class="h-16 w-px bg-gradient-to-b from-transparent via-tertiary to-transparent mt-4"></div>
+</div>
+<!-- Contender 2 -->
+<div class="flex flex-col items-center md:items-start text-center md:text-left group">
+<div class="w-48 h-48 rounded-full border-4 border-error glass-panel p-2 mb-4 group-hover:scale-105 transition-transform">
+<img alt="Trainer 2" class="w-full h-full object-cover rounded-full" data-alt="A professional Pokémon trainer with a futuristic, cyberpunk aesthetic, wearing dark tactical armor with glowing red accent lines. The trainer is set against a dark tech-industrial background with sharp light trails and high-intensity neon red lighting. The mood is powerful, competitive, and cinematic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBT92ord0tmcXfLA9YdGgwCrjIca_kieoXt441ZbqfEZlKpyRqo1-uhvuscgNCZrwvvDdNlgCCU-G6BNnxPM2URWyeZUNJRpsRmWROlkNW1yVPo0bvSorPsUUquinzuQzEN9niYFufxNJgplCvr1jVPQs2QD-apzY64FJyuyNKfvWdAw_8g1jgF3fQh07HUKZFSJHNT1845FxFmkPlfF0IdhBsNuFcUMDvjEo4iHpcW17WCdxH--KKH-ntz1CEz7EIOtNNmRvzWBFY"/>
+</div>
+<h2 class="font-display-lg text-headline-md text-white">BLUE</h2>
+<p class="font-label-caps text-label-caps text-error">Elite Rival</p>
+</div>
+</div>
+</section>
+<!-- Battle Stats Comparison -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-card-gap mb-12">
+<!-- Pokemon comparison Card -->
+<div class="xl:col-span-8 glass-panel rounded-3xl p-8 border-white/5 relative overflow-hidden">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-md text-headline-md text-white">Live Data Feed</h3>
+<div class="bg-primary/10 border border-primary/20 px-3 py-1 rounded-full flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-primary">Synchronizing</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative">
+<!-- Vertical Divider -->
+<div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-white/10"></div>
+<!-- Side A -->
+<div class="space-y-6">
+<div class="flex items-center gap-4 mb-4">
+<span class="bg-primary px-3 py-1 rounded font-label-caps text-label-caps text-on-primary">CHARIZARD</span>
+<span class="text-on-surface-variant font-stats-num text-stats-num">LV. 100</span>
+</div>
+<!-- Power Bars -->
+<div class="space-y-4">
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-caps text-[10px] text-on-surface-variant">ATTACK POWER</span>
+<span class="font-stats-num text-[14px] text-primary">84%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full w-[84%] bg-gradient-to-r from-primary to-primary-container energy-bar-glow"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-caps text-[10px] text-on-surface-variant">DEFENSE MATRIX</span>
+<span class="font-stats-num text-[14px] text-primary">62%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full w-[62%] bg-gradient-to-r from-primary to-primary-container energy-bar-glow"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-caps text-[10px] text-on-surface-variant">SPEED FREQUENCY</span>
+<span class="font-stats-num text-[14px] text-primary">91%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full w-[91%] bg-gradient-to-r from-primary to-primary-container energy-bar-glow"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Side B -->
+<div class="space-y-6">
+<div class="flex items-center gap-4 mb-4 md:justify-end">
+<span class="text-on-surface-variant font-stats-num text-stats-num">LV. 100</span>
+<span class="bg-error px-3 py-1 rounded font-label-caps text-label-caps text-white">BLASTOISE</span>
+</div>
+<!-- Power Bars -->
+<div class="space-y-4">
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-caps text-[10px] text-on-surface-variant">ATTACK POWER</span>
+<span class="font-stats-num text-[14px] text-error">78%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full w-[78%] bg-gradient-to-r from-error to-red-400 energy-bar-glow" style="box-shadow: 0 0 12px rgba(255, 180, 171, 0.5);"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-caps text-[10px] text-on-surface-variant">DEFENSE MATRIX</span>
+<span class="font-stats-num text-[14px] text-error">95%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full w-[95%] bg-gradient-to-r from-error to-red-400 energy-bar-glow" style="box-shadow: 0 0 12px rgba(255, 180, 171, 0.5);"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-caps text-[10px] text-on-surface-variant">SPEED FREQUENCY</span>
+<span class="font-stats-num text-[14px] text-error">55%</span>
+</div>
+<div class="h-3 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full w-[55%] bg-gradient-to-r from-error to-red-400 energy-bar-glow" style="box-shadow: 0 0 12px rgba(255, 180, 171, 0.5);"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Type Effectiveness HUD -->
+<div class="xl:col-span-4 glass-panel rounded-3xl p-8 border-white/5">
+<h3 class="font-headline-md text-white mb-6">Type Advantage</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-[#FF4422] rounded-lg shadow-[0_0_10px_rgba(255,68,34,0.4)] flex items-center justify-center font-label-caps text-[10px] text-white">FIRE</div>
+<span class="material-symbols-outlined text-tertiary">chevron_right</span>
+<div class="w-10 h-10 bg-[#77CC55] rounded-lg shadow-[0_0_10px_rgba(119,204,85,0.4)] flex items-center justify-center font-label-caps text-[10px] text-white">GRAS</div>
+</div>
+<span class="font-stats-num text-tertiary">2x</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-[#3399FF] rounded-lg shadow-[0_0_10px_rgba(51,153,255,0.4)] flex items-center justify-center font-label-caps text-[10px] text-white">WATR</div>
+<span class="material-symbols-outlined text-tertiary">chevron_right</span>
+<div class="w-10 h-10 bg-[#FF4422] rounded-lg shadow-[0_0_10px_rgba(255,68,34,0.4)] flex items-center justify-center font-label-caps text-[10px] text-white">FIRE</div>
+</div>
+<span class="font-stats-num text-tertiary">2x</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-[#FFCC33] rounded-lg shadow-[0_0_10px_rgba(255,204,51,0.4)] flex items-center justify-center font-label-caps text-[10px] text-white">ELEC</div>
+<span class="material-symbols-outlined text-tertiary">chevron_right</span>
+<div class="w-10 h-10 bg-[#3399FF] rounded-lg shadow-[0_0_10px_rgba(51,153,255,0.4)] flex items-center justify-center font-label-caps text-[10px] text-white">WATR</div>
+</div>
+<span class="font-stats-num text-tertiary">2x</span>
+</div>
+</div>
+<button class="w-full mt-6 py-4 border border-outline/20 rounded-xl font-label-caps text-label-caps text-on-surface-variant hover:bg-white/5 transition-all">
+                        Full Effectiveness Matrix
+                    </button>
+</div>
+</div>
+<!-- Matchup History Grid -->
+<section class="mb-12">
+<div class="flex justify-between items-end mb-8">
+<div>
+<p class="font-label-caps text-label-caps text-primary mb-2">Global Feed</p>
+<h3 class="font-headline-md text-headline-md text-white">Active Matchups</h3>
+</div>
+<button class="text-primary font-label-caps text-label-caps flex items-center gap-2 hover:opacity-80">
+                        View All <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-card-gap">
+<!-- Match Card 1 -->
+<div class="glass-panel p-6 rounded-3xl border-white/5 hover:scale-[1.02] transition-transform cursor-pointer group">
+<div class="flex justify-between items-center mb-6">
+<span class="font-label-caps text-[10px] text-on-surface-variant">Lobby #4092</span>
+<span class="bg-tertiary/10 text-tertiary px-2 py-1 rounded text-[10px] font-label-caps">LIVE</span>
+</div>
+<div class="flex items-center justify-around mb-6 relative">
+<div class="text-center">
+<div class="w-16 h-16 rounded-full bg-surface p-1 border border-primary/20 mb-2">
+<img alt="Trainer A" class="w-full h-full object-cover rounded-full" data-alt="Close-up avatar of a professional digital sports competitor in a futuristic racing suit. The lighting is dominated by neon blue and white, with a sharp focus on the high-tech fabric textures and luminous insignias. The style is ultra-modern and cinematic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWkrZNxbLQGRVypYU2OK-W0IO9h4VmcAiVr_SBuuMt-cQQLRBWOtB0KPAfrrmnW4TNsOKk1rFOBO7-RJ29QLTfKcGYotOZ-g8unc6VrICO26p-6hPIH3d9weOIns5j-8jPU3Jep_TOYHD3X-wzEkrDv5HJ41KbN6xaQdyIrkV5zJHjz9DTjIdaV71JwTCy4TSkPsp_-yQUh6Z3d7ib77pfhpN8Nwwdv7qJsb7Aw-CWE0uWzGWcwz979d60TVFTcqKI8Zz7_hfsmWS1"/>
+</div>
+<p class="font-label-caps text-[10px]">Cynthia</p>
+</div>
+<div class="font-display-lg text-headline-md italic text-white/20">VS</div>
+<div class="text-center">
+<div class="w-16 h-16 rounded-full bg-surface p-1 border border-error/20 mb-2">
+<img alt="Trainer B" class="w-full h-full object-cover rounded-full" data-alt="Digital profile portrait of a futuristic gaming professional with a sleek carbon-fiber headset and glowing orange eye-piece. The character is set in a dark environment with moody atmospheric fog and intense warm-toned accent lights, following a high-end cinematic technophile aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuULnY85MzWPiU2xH7HuVHvnX2HjN6eaBGznQN0E-60hv1tzav5D35EbChTMtAV0fAqiwJYtNs1sogzKcINv5WD123vTeS9by8smf8jGbHNtH02xyU9KeCGUDTcD760DZ0T6ySC8auQd6DnRQCM7dKux2P5A8OJh005Gyus9FqCV_smIHAS4gH2WIno-ywdJb57d7W6FI33ynF1f6n_bdl6kkZdCtbian8AAV4jgMB2kO8gxGLeR-TPUC_0ItUCAtgjCA2LeBgskfh"/>
+</div>
+<p class="font-label-caps text-[10px]">Lance</p>
+</div>
+</div>
+<div class="bg-white/5 p-4 rounded-2xl flex justify-between items-center group-hover:bg-primary/10 transition-colors">
+<div class="flex gap-1">
+<div class="w-6 h-6 rounded bg-[#9966CC]"></div>
+<div class="w-6 h-6 rounded bg-[#EE99AC]"></div>
+</div>
+<div class="text-right">
+<p class="font-label-caps text-[10px] text-on-surface-variant">Current Lead</p>
+<p class="font-stats-num text-stats-num text-white">Cynthia</p>
+</div>
+</div>
+</div>
+<!-- Match Card 2 -->
+<div class="glass-panel p-6 rounded-3xl border-white/5 hover:scale-[1.02] transition-transform cursor-pointer group">
+<div class="flex justify-between items-center mb-6">
+<span class="font-label-caps text-[10px] text-on-surface-variant">Lobby #8812</span>
+<span class="bg-tertiary/10 text-tertiary px-2 py-1 rounded text-[10px] font-label-caps">LIVE</span>
+</div>
+<div class="flex items-center justify-around mb-6 relative">
+<div class="text-center">
+<div class="w-16 h-16 rounded-full bg-surface p-1 border border-primary/20 mb-2">
+<img alt="Trainer C" class="w-full h-full object-cover rounded-full" data-alt="Highly detailed portrait of a female futuristic trainer with luminous fiber-optic hair and cybernetic enhancements. The scene is illuminated by vibrant pink and teal neon lights, creating a high-contrast, atmospheric gaming aesthetic that feels both technical and fluid." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvCu8tTgBDq7n8DVMdFvhhSxiNbpO_71u8mowSJheQ6f34pgNYw9gmS1Ib7mZrnKO6ZiOOqJ4E_a6CzbHdtUuuyAWqUjOm5gaVekgiUc-Q-x_I3brlTADFQz8VhU27dxcv0F0bIqm2ni6h_mEnsKqwQALvbo9pfZ3iUgvDEptZXKh3gGpyBDAz3rcOPif0nez9citn-Eoz_82OrujcrG02DAW8p5BHNiP6suPtLbl4l5AmgJiw5cFlI9T9kn8Fd5BG3ZS9JZWWYElj"/>
+</div>
+<p class="font-label-caps text-[10px]">Erika</p>
+</div>
+<div class="font-display-lg text-headline-md italic text-white/20">VS</div>
+<div class="text-center">
+<div class="w-16 h-16 rounded-full bg-surface p-1 border border-error/20 mb-2">
+<img alt="Trainer D" class="w-full h-full object-cover rounded-full" data-alt="Portrait of a young male trainer in a high-tech exoskeleton suit with glowing green energy veins. The background is a blurred digital data field in deep navy and lime green. The lighting is cinematic and sharp, emphasizing the sleek, precision-engineered design of the suit." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBpZT5XIDzCxWPdZU56-cBs_tkeeRJj1vOXD7Eq-A19GGhCAU6OkfJ9gLoz4oH5vJARHDFZk2PHme8myzV1Dlf7uLDpXNgimlEzqVthAdQsQmAg4xf7MQrgqSHS_XXxcF5HoAN9P85izIULfzYueQ27zT9HW_tZ4WTckgpoH4SljKOUfZIU1rkDs3604A0fsBkRWbqTEGRmIoBuYMl0hh0eUniZygXoYSWRc0MebgP50rcpSCs9c89A-iui0bTgAIsla96jgyuv2SA"/>
+</div>
+<p class="font-label-caps text-[10px]">Giovanni</p>
+</div>
+</div>
+<div class="bg-white/5 p-4 rounded-2xl flex justify-between items-center group-hover:bg-primary/10 transition-colors">
+<div class="flex gap-1">
+<div class="w-6 h-6 rounded bg-[#77CC55]"></div>
+<div class="w-6 h-6 rounded bg-[#BB5544]"></div>
+</div>
+<div class="text-right">
+<p class="font-label-caps text-[10px] text-on-surface-variant">Current Lead</p>
+<p class="font-stats-num text-stats-num text-white">Draw</p>
+</div>
+</div>
+</div>
+<!-- Match Card 3 -->
+<div class="glass-panel p-6 rounded-3xl border-white/5 hover:scale-[1.02] transition-transform cursor-pointer group">
+<div class="flex justify-between items-center mb-6">
+<span class="font-label-caps text-[10px] text-on-surface-variant">Lobby #1233</span>
+<span class="bg-tertiary/10 text-tertiary px-2 py-1 rounded text-[10px] font-label-caps">LIVE</span>
+</div>
+<div class="flex items-center justify-around mb-6 relative">
+<div class="text-center">
+<div class="w-16 h-16 rounded-full bg-surface p-1 border border-primary/20 mb-2">
+<img alt="Trainer E" class="w-full h-full object-cover rounded-full" data-alt="Cinematic profile of a battle-hardened Pokémon trainer with a futuristic metal eyepatch and glowing blue scars. The character wears a heavy, multi-layered tactical cloak. The lighting is dramatic and low-key, with cold blue highlights from an unseen holographic interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl2aAZ9dOqHoSBbUqsPjEXTZcIFLGqsiW8-IzZ5MRQCtSEklQfQmfFOfrQUZBK1vR-JZ7rljbUFYfGjOK1G0PUgSjZvM4AZS_l5_oNHlENQrbtRYvtUcppwaHyXZmtYSYbRgn9MlISiqEqO1l2ArwsrQWLmGVeUnbx7F_DsPBcVy65e9EdvKfTljO8S5Mjc19N3MZLMixwM_2Cm3t4R3Y_09px7JL63sTwWW6_RwhVHvROXih52GO7pZEfOYiwio1IB0j3unpXLox-"/>
+</div>
+<p class="font-label-caps text-[10px]">Blue</p>
+</div>
+<div class="font-display-lg text-headline-md italic text-white/20">VS</div>
+<div class="text-center">
+<div class="w-16 h-16 rounded-full bg-surface p-1 border border-error/20 mb-2">
+<img alt="Trainer F" class="w-full h-full object-cover rounded-full" data-alt="A portrait of a legendary Pokémon master with flowing dark hair and a glowing golden crown-like visor. The background features high-energy particles and light rays in yellow and deep indigo. The image is bright, powerful, and possesses an epic, high-production cinematic feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3Ayd117DxacAbJYkoIWZRYVnyiAKAZVY1fl6Np2bXQxhvdHI-fxj5bJCE9n7VJppzUER5Z4gs6qT2GalfNw0Q0zQyB21cHd4bZ3xm6lnJb9eB21QRZz1XhHYwxY-X-ohGVSW4c8qFZA26d1wmhTvZh1Zp106hlEfVYRWfRThVvjVjyPBnz2t6LfsJ9o4GnqIHHxk3AiYYljesh2Y2lrFL_lK_rZO5ZHpqF-WgnvLLPj_FDc2Zphf63Y34c8Z1nRTYuVgG5YMFl-Ki"/>
+</div>
+<p class="font-label-caps text-[10px]">Ash</p>
+</div>
+</div>
+<div class="bg-white/5 p-4 rounded-2xl flex justify-between items-center group-hover:bg-primary/10 transition-colors">
+<div class="flex gap-1">
+<div class="w-6 h-6 rounded bg-[#3399FF]"></div>
+<div class="w-6 h-6 rounded bg-[#FFCC33]"></div>
+</div>
+<div class="text-right">
+<p class="font-label-caps text-[10px] text-on-surface-variant">Current Lead</p>
+<p class="font-stats-num text-stats-num text-white">Ash</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-12 px-gutter grid grid-cols-1 md:grid-cols-2 gap-card-gap mt-auto">
+<div>
+<div class="font-display-lg text-primary-fixed-dim text-headline-md mb-4">REGION EXPLORER</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+                Master the elements and climb the global rankings in the most advanced battle simulator ever created. Project EEVEE-01.
+            </p>
+</div>
+<div class="flex flex-col md:items-end justify-between">
+<div class="flex gap-8 mb-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-container transition-opacity" href="#">Archives</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-container transition-opacity" href="#">Research Hub</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-container transition-opacity" href="#">Privacy Protocol</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary-container transition-opacity" href="#">Terms of Service</a>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">© 2024 POKÉMON REGION EXPLORER. PROJECT EEVEE-01.</p>
+</div>
+</footer>
+<!-- FAB for entering battle (contextually shown for Arena) -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-primary shadow-[0_0_20px_rgba(143,214,255,0.6)] rounded-full flex items-center justify-center text-on-primary active:scale-90 transition-transform z-50">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">swords</span>
+</button>
+</body></html>
