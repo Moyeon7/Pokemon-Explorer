@@ -8,6 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Sora:wght@600;700;800&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/css/vector-animations.css" rel="stylesheet"/>
+<link href="../assets/css/live-features.css" rel="stylesheet"/>
 <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -129,6 +131,7 @@
 <!-- TopNavBar -->
 <header class="bg-surface/60 backdrop-blur-xl border-b border-white/10 docked full-width top-0 sticky shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] flex justify-between items-center w-full px-gutter py-4 z-50">
 <div class="flex items-center gap-8">
+<img src="../Vector images/pokeball.png" alt="Pokéball" class="w-10 h-10"/>
 <h1 class="font-display-lg text-headline-md font-extrabold text-primary drop-shadow-[0_0_8px_rgba(143,214,255,0.5)]">Region Explorer</h1>
 <nav class="hidden md:flex items-center gap-6">
 <a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1 drop-shadow-[0_0_5px_rgba(0,227,253,0.8)]" href="/region_explorer/">Explorer</a>
@@ -292,7 +295,10 @@
 <div class="min-w-[300px] glass-panel rounded-2xl p-4 border-white/5 hover:scale-105 transition-all">
 <div class="h-48 rounded-xl bg-surface-container-highest mb-4 overflow-hidden relative">
 <img class="w-full h-full object-cover" data-alt="A stylized, glowing artistic depiction of Pikachu in a high-tech armor suit. The armor has neon yellow glowing circuits, and Pikachu is surrounded by crackling blue electricity. The background is a dark, minimalist digital void that makes the vibrant yellows and blues pop. Futuristic anime style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkNwAI_J8RXJbSNwh-PHpWkcuYQw4WWqmzvIhgo0dgTqS3JD9ivp2TpouD-e328kzH5S1dGTMDoQjpsYgSBruM0PBxbdH88RJ-c91XZEWM1tfF6DYDemh05y0z_rmDkYUamXcMdGsc7UBtyshmU4yUvmve1S8qDFq0j7nf05jaOS85iGrYFIJJhCxxu7KXp4gStUqlkqp56VcZwNIZdi4lRVCcVKlBozYmpb4CAL9suXLTuqV89w7ka9wdkEKjpRqYyRQv0BnWsB9L"/>
-<div class="absolute top-2 right-2 px-2 py-1 bg-yellow-500/20 text-tertiary text-[10px] font-label-caps rounded border border-yellow-500/30">ELECTRIC</div>
+<div class="absolute top-2 right-2 flex items-center gap-1 px-2 py-1 bg-yellow-500/20 text-tertiary text-[10px] font-label-caps rounded border border-yellow-500/30">
+<img src="../Vector images/thunder.png" alt="Electric" class="w-4 h-4"/>
+ELECTRIC
+</div>
 </div>
 <div class="flex justify-between items-center mb-4">
 <h4 class="font-headline-md text-on-surface">Pikachu</h4>
@@ -460,4 +466,5 @@
 <button class="fixed bottom-8 right-8 w-16 h-16 bg-primary shadow-[0_0_20px_rgba(143,214,255,0.6)] rounded-full flex items-center justify-center z-50 hover:scale-110 active:scale-95 transition-all text-on-primary">
 <span class="material-symbols-outlined text-3xl" data-icon="catching_pokemon" data-weight="fill" style="font-variation-settings: 'FILL' 1;">charging_station</span>
 </button>
+<script src="../assets/js/app.js"></script>
 </body></html>

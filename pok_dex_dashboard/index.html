@@ -7,6 +7,8 @@
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@700;800&amp;family=Space+Mono:wght@700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/css/vector-animations.css" rel="stylesheet"/>
+<link href="../assets/css/live-features.css" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
           darkMode: "class",
@@ -200,7 +202,8 @@
 <!-- HUD Header Section -->
 <section class="max-w-7xl mx-auto mb-12">
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-10">
-<div>
+<div class="flex items-center gap-4">
+<img src="../Vector images/pokeball.png" alt="Pokéball" class="w-10 h-10"/>
 <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 drop-shadow-sm">Advanced Database</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Accessing encrypted files for Global Species Registry. Current sector: Kanto-Galar Multi-link.</p>
 </div>
@@ -243,8 +246,8 @@
 </div>
 </div>
 </section>
-<!-- Pokédex Grid -->
-<section class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-12">
+<!-- Pokédex Grid (populated live via PokéAPI) -->
+<section id="pokedex-grid" class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-12">
 <!-- Pokemon Card 1 -->
 <article class="perspective-1000 group">
 <div class="glass-panel p-6 rounded-2xl relative transition-all duration-500 group-hover:scale-[1.03] neon-glow-primary overflow-hidden border-t border-primary/20">
@@ -307,7 +310,8 @@
 </div>
 <div class="mb-4">
 <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Blastoise</h3>
-<div class="flex gap-2">
+<div class="flex gap-2 items-center">
+<img src="../Vector images/Droplet.png" alt="Water" class="w-5 h-5"/>
 <span class="bg-primary-container/20 text-primary-container px-3 py-1 rounded-md font-label-caps text-[10px] border border-primary-container/30">WATER</span>
 </div>
 </div>
@@ -378,7 +382,7 @@
 </div>
 </section>
 <!-- Empty Search State -->
-<section class="max-w-7xl mx-auto py-20 flex flex-col items-center justify-center text-center opacity-40">
+<section id="pokedex-empty" class="max-w-7xl mx-auto py-20 flex flex-col items-center justify-center text-center opacity-40 hidden-live">
 <span class="material-symbols-outlined text-9xl mb-6 text-outline">search_off</span>
 <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Signal Lost</h2>
 <p class="font-body-lg text-body-lg max-w-md">No species match your current filter parameters. Adjust your frequency or expand search radius.</p>
@@ -402,4 +406,7 @@
 <button class="fixed bottom-8 right-8 w-16 h-16 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-[0_8px_32px_rgba(143,214,255,0.4)] hover:scale-110 active:scale-95 transition-transform z-50 lg:hidden">
 <span class="material-symbols-outlined text-3xl">add</span>
 </button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/pokeapi.js"></script>
+<script src="../assets/js/pokedex.js"></script>
 </body></html>

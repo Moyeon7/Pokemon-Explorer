@@ -6,6 +6,8 @@
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Sora:wght@600;700;800&amp;family=Space+Mono:wght@700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/css/vector-animations.css" rel="stylesheet"/>
+<link href="../assets/css/live-features.css" rel="stylesheet"/>
 <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -192,7 +194,8 @@
 <main class="flex-1 lg:ml-[280px] px-gutter py-12">
 <!-- Page Header -->
 <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-<div class="max-w-2xl">
+<div class="max-w-2xl flex items-center gap-4">
+<img src="../Vector images/pokeball.png" alt="Pokéball" class="w-10 h-10"/>
 <h1 class="font-display-lg text-display-lg text-primary mb-4">Studio Media</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant">An immersive collection of regional landscapes, legendary encounters, and precision-engineered trainer gear renders.</p>
 </div>
@@ -284,7 +287,7 @@
 </div>
 </footer>
 <!-- Lightbox Mockup Overlay (Hidden by default, used for interaction visual) -->
-<div class="fixed inset-0 bg-background/95 z-[100] backdrop-blur-2xl hidden items-center justify-center p-gutter">
+<div id="gallery-lightbox" class="fixed inset-0 bg-background/95 z-[100] backdrop-blur-2xl hidden items-center justify-center p-gutter">
 <div class="relative w-full max-w-6xl aspect-video rounded-2xl border border-white/20 glass-panel overflow-hidden shadow-[0_0_100px_rgba(0,191,255,0.2)]">
 <button class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-on-surface">
 <span class="material-symbols-outlined">close</span>
@@ -317,4 +320,6 @@
 </div>
 </div>
 </div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/gallery.js"></script>
 </body></html>

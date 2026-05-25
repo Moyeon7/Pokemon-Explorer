@@ -2,6 +2,8 @@
 <meta charset="utf-8"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@600;700;800&amp;family=Space+Mono:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/css/vector-animations.css" rel="stylesheet"/>
+<link href="../assets/css/live-features.css" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
     tailwind.config = {
@@ -192,7 +194,10 @@
           </div>
 </div>
 <div class="flex-1 text-center md:text-left z-10">
-<span class="font-label-caps text-tertiary text-label-caps tracking-widest mb-4 block">NOW BROADCASTING</span>
+<div class="flex items-center gap-4 mb-2">
+<img src="../Vector images/pokeball.png" alt="Pokéball" class="w-10 h-10"/>
+<span class="font-label-caps text-tertiary text-label-caps tracking-widest">NOW BROADCASTING</span>
+</div>
 <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">Eon Flute Melodies</h1>
 <p class="text-on-surface-variant font-body-lg mb-8 max-w-xl">A panoramic auditory journey across the Hoenn region skies. Experience the ethereal resonance of the Latios and Latias themes in full 32-bit depth.</p>
 <!-- Equalizer Animation Simulation -->
@@ -211,7 +216,7 @@
 <div class="equalizer-bar h-3/4"></div>
 </div>
 <div class="flex flex-wrap justify-center md:justify-start gap-4">
-<button class="bg-primary-container text-on-primary-container px-8 py-3 rounded-full font-bold flex items-center gap-2 hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(0,191,255,0.4)]">
+<button id="mainPlayBtn" class="bg-primary-container text-on-primary-container px-8 py-3 rounded-full font-bold flex items-center gap-2 hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(0,191,255,0.4)]">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
               Play Stream
             </button>
@@ -220,6 +225,7 @@
               Add to Queue
             </button>
 </div>
+<audio id="mainAudio" src="../assets/audio/eon-flute-melodies.mp3" preload="auto"></audio>
 </div>
 </section>
 <!-- Bento Grid Experience -->
@@ -235,7 +241,7 @@
 </div>
 <div class="space-y-2">
 <!-- Playlist Item -->
-<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10">
+<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10" data-audio="cynthia-encounter.mp3">
 <div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center relative">
 <span class="material-symbols-outlined text-on-surface-variant group-hover:hidden">music_note</span>
 <span class="material-symbols-outlined text-primary hidden group-hover:block" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
@@ -250,7 +256,7 @@
 </div>
 </div>
 <!-- Playlist Item -->
-<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10">
+<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10" data-audio="ghetsis-theme.mp3">
 <div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center">
 <span class="material-symbols-outlined text-on-surface-variant group-hover:hidden">music_note</span>
 <span class="material-symbols-outlined text-primary hidden group-hover:block" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
@@ -265,7 +271,7 @@
 </div>
 </div>
 <!-- Playlist Item -->
-<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10">
+<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10" data-audio="reds-theme.mp3">
 <div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center">
 <span class="material-symbols-outlined text-on-surface-variant group-hover:hidden">music_note</span>
 <span class="material-symbols-outlined text-primary hidden group-hover:block" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
@@ -289,28 +295,28 @@
               INSTANT CRY BOARD
             </h3>
 <div class="grid grid-cols-2 gap-3">
-<button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-primary/20 hover:border-primary transition-all border border-white/5 group">
+<button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-primary/20 hover:border-primary transition-all border border-white/5 group" data-cry="pikachu-cry.mp3">
 <div class="w-12 h-12 rounded-full overflow-hidden mb-1">
 <img class="w-full h-full object-cover" data-alt="A highly detailed close-up of a Pikachu-inspired creature with realistic fur textures and electric sparks dancing around its cheeks. The lighting is cinematic with a strong blue and yellow neon contrast against a dark, tech-inspired background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiSFjkYJevm-fd26pE7fwsGb89WNoJCqOHUKW08g2dF1oj4r1N4m-iprL-TijKghRwtGcra0swkMrPB4uJQOOanOah7aDpi74ARlwX3kZUNtI-KmoeceuiCmjxXJu6pPx00nJknltbRLH8EDb63pK2pn9kYlrBoB6xanFjEKWuLcgN55cPapR1OnrEABWKECBe2mwTFKBAhCQfwR5oQpwfMM1ic6KPol8nBymr_VCLpb-B4XQ44cIzTzs-cosphVxEQ_jE8GLlh6B-"/>
 </div>
 <span class="text-[10px] font-bold text-on-surface">PIKACHU</span>
 <span class="material-symbols-outlined text-primary group-active:scale-125 transition-transform">volume_up</span>
 </button>
-<button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-secondary/20 hover:border-secondary transition-all border border-white/5 group">
+<button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-secondary/20 hover:border-secondary transition-all border border-white/5 group" data-cry="mew-cry.mp3">
 <div class="w-12 h-12 rounded-full overflow-hidden mb-1">
 <img class="w-full h-full object-cover" data-alt="A stylized, glowing psychic creature floating in a star-filled nebula. The creature is translucent with pink and purple hues, and the surrounding environment is filled with cosmic energy and floating crystals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0zBl8HYVxrToJXPleSo1dki0ZOJxnyOk2NEzXL5o2oy6gApumX6Qx48dJ4_hhqrYmEKNe40PHjHdsiuHCZjokRcX7wW5k9kt9jbJz-CCUZGIrda6HjP7y-5vXkFT2XE3rVnZMXY73iF1rNX0oU6MdEGm0n77XIPs6prk-MBXy7e2UyE5PmOOIblwDq3ybyZKYh9l4GgFz3r4lTNRLj0nOa1-oYHaexXVjHr5r38t29bbUxxTwAxbjQCOLRhdYmsN2jYpULknvxNLA"/>
 </div>
 <span class="text-[10px] font-bold text-on-surface">MEW</span>
 <span class="material-symbols-outlined text-secondary group-active:scale-125 transition-transform">volume_up</span>
 </button>
-<button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-error/20 hover:border-error transition-all border border-white/5 group">
+<button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-error/20 hover:border-error transition-all border border-white/5 group" data-cry="charizard-cry.mp3">
 <div class="w-12 h-12 rounded-full overflow-hidden mb-1">
 <img class="w-full h-full object-cover" data-alt="A majestic fire-breathing dragon creature standing atop a volcanic cliff. The lighting is dramatic, dominated by the fiery glow of lava and orange embers against a moonlit sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbOOXVXAJMu1sEY4_ivY-TO2RDU4O5dvhnAyklansJ5iR8pN0hxGIwyIeOSuITo4Ytg8KWrnGwJaZoPRLfONsMrB_0SLWmVjil8ogQXtVB9Qd59X64SxkA-7Fnj8U30jB5avBBsIsM63tihDietXJTdw26df0cFeQZC3x2EV919IIUlO3WZuIo4S-Z83yJs9G2SHjLNtvUSFt2roikpAkGTtgc9X4SAiHIk7ZT7cMc-tiTtdyXVfLdMx8gvzW3buDy_SbSi7pdBeYI"/>
 </div>
 <span class="text-[10px] font-bold text-on-surface">CHARIZARD</span>
 <span class="material-symbols-outlined text-error group-active:scale-125 transition-transform">volume_up</span>
 </button>
-<button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-tertiary/20 hover:border-tertiary transition-all border border-white/5 group">
+<button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-tertiary/20 hover:border-tertiary transition-all border border-white/5 group" data-cry="darkrai-cry.mp3">
 <div class="w-12 h-12 rounded-full overflow-hidden mb-1">
 <img class="w-full h-full object-cover" data-alt="A sleek, dark legendary creature with glowing red patterns on its body, standing in a futuristic rain-slicked city. The atmosphere is heavy with atmosphere, neon lights reflecting on the wet pavement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpMSBWM2fY4q1T1Dxm__U7F5Soq_c2AVupG3q8MFGAsfv1kfz5-0n86BPkmZ6OYLT9enoAJQZbld4PTrJ8ZzuotjAxcPd-U24Y5482NKcnwszr7cGBF4dMEhsqcxVLt5yXYkDaf5ecvoqZoXn8OzyTb3jfeb4lG4I0_cyfoO_Zc6H0r4SaE-Mplg_H2ykZg0m1SQSlIpGXFEpSnycoTIq01VXHZfpcw2imupof3QZNXUOtHZnBXunJDD0fss8iFWisBNTNrE5X2Pgn"/>
 </div>
@@ -448,4 +454,8 @@
 </div>
 </div>
 </div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/pokeapi.js"></script>
+<script src="../assets/js/audio-engine.js"></script>
+<script src="../assets/js/audio-room.js"></script>
 </body></html>

@@ -1,0 +1,99 @@
+/* Live feature enhancements */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+.animate-spin-slow.is-paused {
+  animation-play-state: paused;
+}
+
+.equalizer-bar {
+  width: 4px;
+  background: linear-gradient(to top, #00bfff, #8fd6ff);
+  border-radius: 2px;
+  transition: height 0.1s ease;
+}
+.equalizer-active .equalizer-bar {
+  animation: eq-bounce 0.6s ease-in-out infinite alternate;
+}
+.equalizer-active .equalizer-bar:nth-child(odd) { animation-delay: 0.1s; }
+.equalizer-active .equalizer-bar:nth-child(3n) { animation-delay: 0.2s; }
+.equalizer-active .equalizer-bar:nth-child(4n) { animation-delay: 0.35s; }
+@keyframes eq-bounce {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+
+#live-toast-host {
+  position: fixed;
+  bottom: 6rem;
+  right: 1.5rem;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+.live-toast {
+  pointer-events: auto;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  background: rgba(27, 31, 46, 0.95);
+  border: 1px solid rgba(143, 214, 255, 0.35);
+  color: #dfe1f6;
+  font-size: 0.875rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  animation: toast-in 0.3s ease;
+  max-width: 320px;
+}
+.live-toast.success { border-color: rgba(0, 227, 253, 0.5); }
+.live-toast.error { border-color: rgba(255, 180, 171, 0.5); }
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(1rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.hidden-live { display: none !important; }
+
+.pokemon-detail-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(15, 19, 33, 0.92);
+  backdrop-filter: blur(12px);
+}
+.pokemon-detail-modal.hidden-live { display: none !important; }
+
+.battle-log {
+  max-height: 200px;
+  overflow-y: auto;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+.battle-log p { margin: 0.25rem 0; }
+.battle-log .super { color: #fac700; }
+.battle-log .damage { color: #ffb4ab; }
+.battle-log .heal { color: #8fd6ff; }
+
+.masonry-item.filtered-out {
+  display: none;
+}
+.region-card.filtered-out {
+  display: none;
+}
+.leader-card.filtered-out {
+  display: none;
+}
+
+.ambience-playing {
+  box-shadow: 0 0 24px rgba(0, 191, 255, 0.45);
+  border-color: #00bfff !important;
+}

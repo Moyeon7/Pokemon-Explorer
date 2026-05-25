@@ -7,6 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@700;800&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/css/vector-animations.css" rel="stylesheet"/>
+<link href="../assets/css/live-features.css" rel="stylesheet"/>
 <script id="tailwind-config">
       tailwind.config = {
         darkMode: "class",
@@ -195,7 +197,8 @@
 <div class="absolute inset-0 opacity-40">
 <img class="w-full h-full object-cover" data-alt="A cinematic wide-angle shot of a futuristic stadium at night, illuminated by intense neon blue and magenta floodlights. Holographic pokemon battle animations swirl in the air above the arena floor. The atmosphere is charged with electric energy, featuring deep shadows and atmospheric fog, embodying a high-stakes competitive sports environment in a sci-fi anime style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA15wpRzTHHnris7CAgBi8VryDsSB8f8n1_pGLaM3bCy0S5ftKA8bNzzNd6VLfi-qtvNkFu9FEQ540IMX0leACvrh2_aF82USmdgNNsKQxfcZIRr6K8zPEtYLZ1z_AVwJ0-iEmNEK8-Zjd2-im8u5uVpV4hZ3WlS47g1mnCpogBlpnBTNND3KJFXyJZSMB5cmBPcWnxrFG5ajJjAfslQPXW44u0Mddt45TrJWOxw8evI7L89Qj7T9Znr06rdGHOOTgy12wc9SUOhwh1"/>
 </div>
-<div class="relative z-20">
+<div class="relative z-20 flex items-center gap-4">
+<img src="../Vector images/pokeball.png" alt="Pokéball" class="w-10 h-10"/>
 <h1 class="font-display-lg text-display-lg text-primary drop-shadow-2xl">Gym Leaders</h1>
 <p class="font-body-lg text-on-surface-variant max-w-2xl mt-4">Conquer the regional challenges. Meet the masters of every type and secure your place in the Hall of Fame.</p>
 </div>
@@ -263,9 +266,12 @@
 <p class="text-[10px] font-label-caps text-on-surface-variant">Badge</p>
 <p class="font-stats-num text-tertiary">Thunder</p>
 </div>
-<div class="bg-white/5 border border-white/5 rounded-lg p-2 text-center">
+<div class="bg-white/5 border border-white/5 rounded-lg p-2 text-center relative">
 <p class="text-[10px] font-label-caps text-on-surface-variant">Rank</p>
+<div class="flex items-center justify-center gap-1">
+<img src="../Vector images/purple ocatagon.png" alt="Purple Rank" class="w-4 h-4"/>
 <p class="font-stats-num text-secondary-container">S+</p>
+</div>
 </div>
 </div>
 </div>
@@ -313,7 +319,10 @@
 </div>
 <div class="bg-white/5 border border-white/5 rounded-lg p-2 text-center">
 <p class="text-[10px] font-label-caps text-on-surface-variant">Rank</p>
+<div class="flex items-center justify-center gap-1">
+<img src="../Vector images/marsh.png" alt="Gold Rank" class="w-4 h-4"/>
 <p class="font-stats-num text-secondary-container">SS</p>
+</div>
 </div>
 </div>
 </div>
@@ -486,4 +495,6 @@
 <span class="text-[10px] font-label-caps">Profile</span>
 </a>
 </nav>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/gyms.js"></script>
 </body></html>

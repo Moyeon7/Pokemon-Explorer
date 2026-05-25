@@ -8,6 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@600;700;800&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/css/vector-animations.css" rel="stylesheet"/>
+<link href="../assets/css/live-features.css" rel="stylesheet"/>
 <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -207,7 +209,8 @@
 <div class="relative z-10 w-full px-gutter grid grid-cols-1 md:grid-cols-3 items-center gap-8">
 <!-- Contender 1 -->
 <div class="flex flex-col items-center md:items-end text-center md:text-right group">
-<div class="w-48 h-48 rounded-full border-4 border-primary-container glass-panel p-2 mb-4 group-hover:scale-105 transition-transform">
+<div class="relative w-48 h-48 rounded-full border-4 border-primary-container glass-panel p-2 mb-4 group-hover:scale-105 transition-transform">
+<img src="../Vector images/pokeball.png" alt="Pokéball" class="absolute -top-4 -right-4 w-12 h-12"/>
 <img alt="Trainer 1" class="w-full h-full object-cover rounded-full" data-alt="A portrait of a futuristic Pokémon trainer wearing advanced tactical gear with glowing blue elements. The trainer has a determined expression and is standing in a neon-lit, tech-focused environment. High-contrast lighting with deep shadows and vibrant cyan highlights characterizes the hyper-modern, cinematic art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzu34fnEwAzfLVHFJ1c4Bu5ln9IlHR6Ehey6cqanOYw1UNyvIGm-_vWMwHOEX1-Eq5316Eu0wYij8RgcXp-r_O0dYQ8Yspc1zBNezGdFcMd7yKh9v-YZ8OuqZLohwfx_33T76o4DmdXO1iZaAJLGyuul-10s8rMk8pKZcToLss4qGKMHq7-jFSYcyYEaD0FH-2vgcMmFTksbTP5L88TPD_uxR5M_DTWJqt6hNfhHZeJCkoI5OvjBzfl-FZFPNKT0K5Nq1v1Wpv0Ruy"/>
 </div>
 <h2 class="font-display-lg text-headline-md text-white">RED</h2>
@@ -489,4 +492,6 @@
 <button class="fixed bottom-8 right-8 w-16 h-16 bg-primary shadow-[0_0_20px_rgba(143,214,255,0.6)] rounded-full flex items-center justify-center text-on-primary active:scale-90 transition-transform z-50">
 <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">swords</span>
 </button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/battle.js"></script>
 </body></html>
