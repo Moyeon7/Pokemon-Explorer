@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/css/vector-animations.css" rel="stylesheet"/>
 <link href="../assets/css/live-features.css" rel="stylesheet"/>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -25,6 +26,18 @@
         .masonry-item {
             break-inside: avoid;
             margin-bottom: 1.5rem;
+        }
+        model-viewer {
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            --poster-color: transparent;
+        }
+        .pokeball-showcase {
+            background:
+                radial-gradient(circle at 28% 24%, rgba(250, 199, 0, 0.16), transparent 34%),
+                radial-gradient(circle at 74% 62%, rgba(0, 227, 253, 0.13), transparent 38%),
+                linear-gradient(135deg, rgba(27, 31, 46, 0.9), rgba(10, 13, 28, 0.95));
         }
     </style>
 <script id="tailwind-config">
@@ -118,80 +131,23 @@
     </script>
 </head>
 <body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
-<!-- TopNavBar -->
-<header class="bg-surface/60 backdrop-blur-xl docked full-width top-0 sticky border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] z-50">
-<div class="flex justify-between items-center w-full px-gutter py-4">
-<div class="flex items-center gap-8">
+<header class="sticky top-0 z-50 flex w-full items-center justify-between border-b border-white/10 bg-surface/70 px-gutter py-4 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] backdrop-blur-xl">
+<a class="flex items-center gap-3" href="/home_pok_mon_region_explorer/">
+<img src="../Vector images/pokeball.png" alt="Pokeball" class="h-10 w-10"/>
 <span class="font-display-lg text-headline-md font-extrabold text-primary drop-shadow-[0_0_8px_rgba(143,214,255,0.5)]">Region Explorer</span>
-<nav class="hidden md:flex items-center gap-6">
-<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/region_explorer/">Explorer</a>
-<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/pok_dex_dashboard/">Pokedex</a>
-<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/battle_arena_simulator/">Arena</a>
-<a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1 drop-shadow-[0_0_5px_rgba(0,227,253,0.8)]" href="/multimedia_gallery/">Media</a>
+</a>
+<nav class="hidden items-center gap-6 md:flex">
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/home_pok_mon_region_explorer/">Home</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/region_explorer/">Regions</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/pok_dex_dashboard/">Pokedex</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/multimedia_gallery/">Gallery</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/audio_experience_room/">Audio</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/about_support_hub/">About</a>
 </nav>
-</div>
-<div class="flex items-center gap-4">
-<button class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 rounded-full transition-all duration-300 scale-95 active:scale-90">notifications</button>
-<div class="w-10 h-10 rounded-full border border-primary/30 overflow-hidden">
-<img alt="Pokéball profile button" class="w-full h-full object-cover" data-alt="A highly detailed close-up of a futuristic chrome Pokéball resting on a clean, white minimalist surface. The lighting is crisp and cinematic, casting soft shadows. The style is hyper-modern and clean, consistent with a high-end digital interface for elite trainers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADktvGZ8zuGdDlB9ynWJq9by1MwiBP1-UONJYpOXqvC2aauYSpaq8Fz6mH2bWOp0zHzjACDL-qV-uLhFkuvkioxKDUuygQgzLfrJspdJ118XgblUbXGcD7UblpTeaafk82dWk_vE7ARKsswM9-Aru7FwBrGI6ncRH3Fhpk_9nGC4Ld9mzfEVq4_ZyLuNtFP4EPF3MYZhRu44upJpMkIP3PM5h7Ayh45J9YDo4if-Ay4UmzDHtul8j9qHuWiVFgM85mds7deJHL4se2"/>
-</div>
-</div>
-</div>
 </header>
 <div class="flex flex-1">
-<!-- SideNavBar -->
-<aside class="hidden lg:flex flex-col h-screen w-[280px] fixed left-0 top-0 bg-surface-container-low/80 backdrop-blur-2xl border-r border-white/5 shadow-2xl py-8 px-4 z-40">
-<div class="mt-20 flex flex-col gap-2">
-<div class="flex items-center gap-4 px-4 py-6 border-b border-white/10 mb-6">
-<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center">
-<span class="material-symbols-outlined text-on-primary text-3xl" style="font-variation-settings: 'FILL' 1;">military_tech</span>
-</div>
-<div>
-<p class="font-label-caps text-label-caps text-primary">Trainer Ace</p>
-<p class="font-body-md text-sm text-on-surface-variant opacity-70">Master League</p>
-</div>
-</div>
-<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200 translate-x-1" href="/home_pok_mon_region_explorer/">
-<span class="material-symbols-outlined">home</span>
-<span class="font-label-caps text-label-caps">Home</span>
-</a>
-<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200 translate-x-1" href="/region_explorer/">
-<span class="material-symbols-outlined">map</span>
-<span class="font-label-caps text-label-caps">Regions</span>
-</a>
-<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200 translate-x-1" href="/pok_dex_dashboard/">
-<span class="material-symbols-outlined">charging_station</span>
-<span class="font-label-caps text-label-caps">Pokedex</span>
-</a>
-<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200 translate-x-1" href="/battle_arena_simulator/">
-<span class="material-symbols-outlined">swords</span>
-<span class="font-label-caps text-label-caps">Arena</span>
-</a>
-<a class="flex items-center gap-4 px-4 py-3 rounded-lg bg-primary-container/20 text-primary-container border-l-4 border-primary-container font-bold translate-x-1" href="/audio_experience_room/">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">library_music</span>
-<span class="font-label-caps text-label-caps">Studio</span>
-</a>
-<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-white/5 hover:text-tertiary transition-all duration-200 translate-x-1" href="/gym_leader_showcase/">
-<span class="material-symbols-outlined">military_tech</span>
-<span class="font-label-caps text-label-caps">Gyms</span>
-</a>
-</div>
-<div class="mt-auto flex flex-col gap-2 border-t border-white/5 pt-6">
-<button class="w-full bg-secondary-container text-on-secondary-container font-bold py-3 rounded-xl shadow-[0_0_15px_rgba(0,227,253,0.3)] hover:brightness-110 transition-all mb-4">
-                    Enter Battle
-                </button>
-<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-primary transition-all" href="/about_support_hub/">
-<span class="material-symbols-outlined text-sm">info</span>
-<span class="text-xs uppercase tracking-widest font-bold">About</span>
-</a>
-<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant hover:text-primary transition-all" href="/about_support_hub/">
-<span class="material-symbols-outlined text-sm">contact_support</span>
-<span class="text-xs uppercase tracking-widest font-bold">Support</span>
-</a>
-</div>
-</aside>
 <!-- Main Content Area -->
-<main class="flex-1 lg:ml-[280px] px-gutter py-12">
+<main class="flex-1 px-gutter py-12">
 <!-- Page Header -->
 <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
 <div class="max-w-2xl flex items-center gap-4">
@@ -207,6 +163,50 @@
 <button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps border border-white/5 hover:bg-white/10 transition-all">Fan Art</button>
 </div>
 </div>
+<!-- Featured 3D Pokeball Render -->
+<section class="pokeball-showcase mb-12 overflow-hidden rounded-xl border border-white/10 glass-panel shadow-[0_0_60px_rgba(0,191,255,0.12)]">
+<div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1.12fr)_minmax(360px,0.88fr)]">
+<div class="relative min-h-[420px] border-b border-white/10 xl:border-b-0 xl:border-r">
+<div class="absolute left-6 top-6 z-10 rounded-full border border-primary/30 bg-background/60 px-4 py-2 font-label-caps text-[10px] uppercase tracking-widest text-primary backdrop-blur-xl">3D Render</div>
+<model-viewer
+    src="../pokeball.glb"
+    alt="Rotating 3D Pokeball model"
+    auto-rotate
+    rotation-per-second="34deg"
+    camera-controls
+    interaction-prompt="none"
+    shadow-intensity="0.85"
+    exposure="1.08"
+    environment-image="neutral"
+    camera-orbit="30deg 68deg 5.4m"
+    min-camera-orbit="auto auto 3.2m"
+    max-camera-orbit="auto auto 8m"
+    ar>
+</model-viewer>
+</div>
+<div class="flex flex-col justify-center gap-6 p-8 md:p-10">
+<div>
+<p class="font-label-caps text-label-caps text-tertiary uppercase">Trainer Gear Archive</p>
+<h2 class="mt-3 font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">Classic Pokeball</h2>
+<p class="mt-5 max-w-xl font-body-lg text-body-lg text-on-surface-variant">The Pokeball is the signature capture capsule carried by trainers across every region. Its compact shell, central locking button, and red-white finish make it one of the most recognizable tools in the Pokemon world.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="rounded-lg border border-white/10 bg-white/5 p-4">
+<span class="font-label-caps text-[10px] uppercase text-on-surface-variant">Use</span>
+<p class="mt-2 font-stats-num text-primary">Capture</p>
+</div>
+<div class="rounded-lg border border-white/10 bg-white/5 p-4">
+<span class="font-label-caps text-[10px] uppercase text-on-surface-variant">Class</span>
+<p class="mt-2 font-stats-num text-tertiary">Standard</p>
+</div>
+<div class="rounded-lg border border-white/10 bg-white/5 p-4">
+<span class="font-label-caps text-[10px] uppercase text-on-surface-variant">View</span>
+<p class="mt-2 font-stats-num text-secondary-container">Auto Spin</p>
+</div>
+</div>
+</div>
+</div>
+</section>
 <!-- Masonry Grid -->
 <div class="masonry-grid">
 <!-- Item 1: Wide Render -->
@@ -267,23 +267,11 @@
 </main>
 </div>
 <!-- Footer -->
-<footer class="w-full py-12 px-gutter grid grid-cols-1 md:grid-cols-2 gap-card-gap mt-auto bg-surface-container-lowest border-t border-outline-variant">
-<div>
-<span class="font-display-lg text-primary-fixed-dim text-headline-md mb-4 block">REGION EXPLORER</span>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-6">Access the definitive visual database for modern trainers. Curating the finest captures from across the eight known regions.</p>
-<p class="font-label-caps text-label-caps text-on-surface-variant opacity-60">© 2024 POKÉMON REGION EXPLORER. PROJECT EEVEE-01.</p>
-</div>
-<div class="grid grid-cols-2 gap-8">
-<div class="flex flex-col gap-4">
-<span class="font-label-caps text-label-caps text-primary">Resources</span>
-<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Archives</a>
-<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Research Hub</a>
-</div>
-<div class="flex flex-col gap-4">
-<span class="font-label-caps text-label-caps text-primary">Legal</span>
-<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Protocol</a>
-<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100" href="#">Terms of Service</a>
-</div>
+<footer class="border-t border-outline-variant bg-surface-container-lowest px-gutter py-8">
+<div class="flex flex-col gap-3 text-center md:flex-row md:items-center md:justify-between md:text-left">
+<p class="font-display-lg text-headline-md text-primary">Pokemon Region Explorer</p>
+<p class="text-sm text-on-surface-variant">Team Members: Uwais, Sakshi Chavan | Goa College of Engineering</p>
+<p class="font-label-caps text-[10px] uppercase text-on-surface-variant">&copy; 2026 Multimedia Mini Project</p>
 </div>
 </footer>
 <!-- Lightbox Mockup Overlay (Hidden by default, used for interaction visual) -->

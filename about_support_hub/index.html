@@ -117,26 +117,19 @@
   </style>
 </head>
 <body class="bg-background text-on-background font-body-md mesh-gradient min-h-screen flex flex-col">
-<!-- TopNavBar Implementation -->
-<header class="bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] sticky top-0 z-50 flex justify-between items-center w-full px-gutter py-4">
-<div class="flex items-center gap-4">
-<h1 class="font-display-lg text-headline-md font-extrabold text-primary drop-shadow-[0_0_8px_rgba(143,214,255,0.5)]">Region Explorer</h1>
-</div>
-<nav class="hidden md:flex items-center gap-8">
-<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/region_explorer/">Explorer</a>
-<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/pok_dex_dashboard/">Pokédex</a>
-<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/battle_arena_simulator/">Arena</a>
-<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/multimedia_gallery/">Media</a>
-<a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1 drop-shadow-[0_0_5px_rgba(0,227,253,0.8)]" href="/about_support_hub/">About</a>
+<header class="sticky top-0 z-50 flex w-full items-center justify-between border-b border-white/10 bg-surface/70 px-gutter py-4 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] backdrop-blur-xl">
+<a class="flex items-center gap-3" href="/home_pok_mon_region_explorer/">
+<img src="../Vector images/pokeball.png" alt="Pokeball" class="h-10 w-10"/>
+<span class="font-display-lg text-headline-md font-extrabold text-primary drop-shadow-[0_0_8px_rgba(143,214,255,0.5)]">Region Explorer</span>
+</a>
+<nav class="hidden items-center gap-6 md:flex">
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/home_pok_mon_region_explorer/">Home</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/region_explorer/">Regions</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/pok_dex_dashboard/">Pokedex</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/multimedia_gallery/">Gallery</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/audio_experience_room/">Audio</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/about_support_hub/">About</a>
 </nav>
-<div class="flex items-center gap-4">
-<button class="text-on-surface-variant hover:bg-white/5 p-2 rounded-full transition-all duration-300 scale-95 active:scale-90">
-<span class="material-symbols-outlined">notifications</span>
-</button>
-<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden">
-<img alt="Pokéball profile button" class="w-full h-full object-cover" data-alt="A futuristic circular profile avatar icon representing a high-ranking Pokémon trainer. The avatar has a sleek, digital illustration style with neon cyan highlights and a subtle glowing outer ring. The background is a deep navy blue, maintaining a cinematic technophile aesthetic consistent with a high-end gaming interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc6lnsKZZItP-aXAWfSEaovR3ehcw8MmE7nLYV04LLF7pVhsKfl46PzXTTakuFl2ztuV8wDl6sB1t26QFUER8HF_madG1MObR0nE5q0EQXQKh507VqUfil4yJ28sdA2mr04y51q7H1LsHG6m6CGwajgQiTndsNO5RZIFndhpLn4HG-0HM95Bm-xYnn-wIi8AcjGATVg-p1zOp-cMIURJLorAwobwIKU_ZHQn1tzcJURSxhoEM7ob1tpqSwfvqFigsZZPOdn1Sr-N2y"/>
-</div>
-</div>
 </header>
 <main class="flex-grow">
 <!-- Hero Section -->
@@ -353,25 +346,11 @@
 </section>
 </main>
 <!-- Footer Implementation -->
-<footer class="w-full py-12 px-gutter grid grid-cols-1 md:grid-cols-2 gap-card-gap mt-auto bg-surface-container-lowest border-t border-outline-variant">
-<div class="space-y-6">
-<h2 class="font-display-lg text-primary-fixed-dim text-headline-md uppercase tracking-tighter">Region Explorer</h2>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
-        An immersive geospatial intelligence framework designed for the elite Pokémon Trainer. Part of the Global Research Initiative.
-      </p>
-<p class="font-label-caps text-label-caps text-on-surface-variant opacity-80 uppercase">© 2024 POKÉMON REGION EXPLORER. PROJECT EEVEE-01.</p>
-</div>
-<div class="grid grid-cols-2 gap-8 md:justify-items-end">
-<div class="flex flex-col gap-3">
-<h4 class="font-label-caps text-label-caps text-primary mb-2">RESOURCES</h4>
-<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100 font-label-caps text-[10px]" href="#">ARCHIVES</a>
-<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100 font-label-caps text-[10px]" href="#">RESEARCH HUB</a>
-</div>
-<div class="flex flex-col gap-3">
-<h4 class="font-label-caps text-label-caps text-primary mb-2">LEGAL</h4>
-<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100 font-label-caps text-[10px]" href="#">PRIVACY PROTOCOL</a>
-<a class="text-on-surface-variant hover:text-primary-container transition-opacity opacity-80 hover:opacity-100 font-label-caps text-[10px]" href="#">TERMS OF SERVICE</a>
-</div>
+<footer class="border-t border-outline-variant bg-surface-container-lowest px-gutter py-8">
+<div class="flex flex-col gap-3 text-center md:flex-row md:items-center md:justify-between md:text-left">
+<p class="font-display-lg text-headline-md text-primary">Pokemon Region Explorer</p>
+<p class="text-sm text-on-surface-variant">Team Members: Uwais, Sakshi Chavan | Goa College of Engineering</p>
+<p class="font-label-caps text-[10px] uppercase text-on-surface-variant">&copy; 2026 Multimedia Mini Project</p>
 </div>
 </footer>
 <script src="../assets/js/app.js"></script>

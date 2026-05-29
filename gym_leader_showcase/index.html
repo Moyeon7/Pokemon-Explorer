@@ -120,75 +120,20 @@
     </style>
 </head>
 <body class="bg-background text-on-background min-h-screen flex flex-col font-body-md selection:bg-primary/30">
-<!-- TopNavBar -->
-<nav class="bg-surface/60 backdrop-blur-xl border-b border-white/10 docked full-width top-0 sticky shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] z-50 flex justify-between items-center w-full px-gutter py-4">
-<div class="flex items-center gap-8">
+<header class="sticky top-0 z-50 flex w-full items-center justify-between border-b border-white/10 bg-surface/70 px-gutter py-4 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] backdrop-blur-xl">
+<a class="flex items-center gap-3" href="/home_pok_mon_region_explorer/">
+<img src="../Vector images/pokeball.png" alt="Pokeball" class="h-10 w-10"/>
 <span class="font-display-lg text-headline-md font-extrabold text-primary drop-shadow-[0_0_8px_rgba(143,214,255,0.5)]">Region Explorer</span>
-<div class="hidden md:flex items-center gap-6">
-<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/region_explorer/">Explorer</a>
-<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/pok_dex_dashboard/">Pokédex</a>
-<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/battle_arena_simulator/">Arena</a>
-<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/multimedia_gallery/">Media</a>
-</div>
-</div>
-<div class="flex items-center gap-4">
-<div class="relative hidden sm:block">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-<input class="bg-surface-container-high border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary w-48 lg:w-64" placeholder="Find Leaders..." type="text"/>
-</div>
-<button class="p-2 rounded-full hover:bg-white/5 transition-all duration-300">
-<span class="material-symbols-outlined text-primary">notifications</span>
-</button>
-<img alt="Pokéball profile button" class="w-10 h-10 rounded-full border-2 border-primary/50" data-alt="A stylized 3D avatar profile picture of a young Pokemon trainer wearing a sleek, futuristic blue and black techwear outfit. The character has spiky dark hair and a confident expression, set against a dark, tech-inspired background with glowing blue hexagonal patterns. High-end cinematic lighting emphasizes the glossy textures of the character's futuristic gear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp5iwDJkZuhyKjvLgVuGNOEj_f_safXuEnISDdwLrI4BY6Fh2bzJfhrH0OI59Avk0nhN0jxa0s7_PVWTGU5FOQCnDpGZf-isKt_w7SWINVxxEQPX2Sf8OOqcyFJEfjMWHn4zy0IGUBi6WNvodQ5PheLuJ86-8ZEFgZrfGf696AmI2PEY4Vdgk-LTtdSnAP4dlNpYS_oqDTJTZBZSL3M9RkNE6EzJ-5wbUQ6-kQHOvKQH03pw3mCTPUT3Ou3_SOJ5-LjhSijVK2tsfU"/>
-</div>
+</a>
+<nav class="hidden items-center gap-6 md:flex">
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/home_pok_mon_region_explorer/">Home</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/region_explorer/">Regions</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/pok_dex_dashboard/">Pokedex</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/multimedia_gallery/">Gallery</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/audio_experience_room/">Audio</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant transition-colors hover:text-primary" href="/about_support_hub/">About</a>
 </nav>
-<!-- SideNavBar (Hidden on Mobile) -->
-<aside class="bg-surface-container-low/80 backdrop-blur-2xl border-r border-white/5 h-screen w-[280px] fixed left-0 top-0 hidden lg:flex flex-col h-full py-8 px-4 z-40">
-<div class="mt-16 flex items-center gap-4 px-4 mb-10">
-<div class="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center border border-primary/30">
-<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">military_tech</span>
-</div>
-<div>
-<p class="font-display-lg text-primary text-headline-md leading-none">Trainer Ace</p>
-<p class="font-label-caps text-[10px] text-tertiary">Master League</p>
-</div>
-</div>
-<div class="space-y-2 flex-grow overflow-y-auto hide-scrollbar">
-<a class="flex items-center gap-4 p-4 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/home_pok_mon_region_explorer/">
-<span class="material-symbols-outlined">home</span>
-<span class="font-label-caps text-label-caps">Home</span>
-</a>
-<a class="flex items-center gap-4 p-4 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/region_explorer/">
-<span class="material-symbols-outlined">map</span>
-<span class="font-label-caps text-label-caps">Regions</span>
-</a>
-<a class="flex items-center gap-4 p-4 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/pok_dex_dashboard/">
-<span class="material-symbols-outlined">charging_station</span>
-<span class="font-label-caps text-label-caps">Pokédex</span>
-</a>
-<a class="flex items-center gap-4 p-4 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/battle_arena_simulator/">
-<span class="material-symbols-outlined">swords</span>
-<span class="font-label-caps text-label-caps">Arena</span>
-</a>
-<a class="flex items-center gap-4 p-4 rounded-xl text-on-surface-variant hover:bg-white/5 transition-all duration-200" href="/audio_experience_room/">
-<span class="material-symbols-outlined">library_music</span>
-<span class="font-label-caps text-label-caps">Studio</span>
-</a>
-<a class="flex items-center gap-4 p-4 rounded-xl bg-primary-container/20 text-primary-container border-l-4 border-primary-container font-bold translate-x-1 transition-transform" href="/gym_leader_showcase/">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">military_tech</span>
-<span class="font-label-caps text-label-caps">Gyms</span>
-</a>
-</div>
-<div class="pt-8 border-t border-white/5 space-y-4">
-<button class="w-full py-4 px-6 bg-gradient-to-r from-primary to-secondary-container text-on-primary font-bold rounded-xl shadow-[0_0_20px_rgba(0,191,255,0.3)] hover:scale-105 active:scale-95 transition-transform font-label-caps">
-                Enter Battle
-            </button>
-<div class="flex justify-around py-4">
-<a href="/about_support_hub/" class="material-symbols-outlined text-on-surface-variant hover:text-tertiary cursor-pointer">info</a>
-<a href="/about_support_hub/" class="material-symbols-outlined text-on-surface-variant hover:text-tertiary cursor-pointer">contact_support</a>
-</div>
-</div>
-</aside>
+</header>
 <!-- Main Content -->
 <main class="flex-grow lg:pl-[280px]">
 <!-- Hero Header -->
@@ -451,50 +396,14 @@
 </div>
 </section>
 <!-- Footer -->
-<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-12 px-gutter grid grid-cols-1 md:grid-cols-2 gap-card-gap mt-auto">
-<div class="flex flex-col gap-4">
-<span class="font-display-lg text-primary-fixed-dim text-headline-md">Region Explorer</span>
-<p class="font-body-md text-on-surface-variant max-w-sm">Elevate your trainer experience with real-time data visualization and regional tracking analytics.</p>
-<p class="font-label-caps text-label-caps text-on-surface-variant opacity-80 mt-4 uppercase">© 2024 POKÉMON REGION EXPLORER. PROJECT EEVEE-01.</p>
-</div>
-<div class="grid grid-cols-2 gap-8 md:justify-end">
-<div class="flex flex-col gap-2">
-<p class="font-label-caps text-label-caps text-primary mb-2">Protocol</p>
-<a class="font-body-md text-on-surface-variant hover:text-primary-container transition-all" href="#">Archives</a>
-<a class="font-body-md text-on-surface-variant hover:text-primary-container transition-all" href="#">Research Hub</a>
-</div>
-<div class="flex flex-col gap-2">
-<p class="font-label-caps text-label-caps text-primary mb-2">Legal</p>
-<a class="font-body-md text-on-surface-variant hover:text-primary-container transition-all" href="#">Privacy Protocol</a>
-<a class="font-body-md text-on-surface-variant hover:text-primary-container transition-all" href="#">Terms of Service</a>
-</div>
+<footer class="border-t border-outline-variant bg-surface-container-lowest px-gutter py-8">
+<div class="flex flex-col gap-3 text-center md:flex-row md:items-center md:justify-between md:text-left">
+<p class="font-display-lg text-headline-md text-primary">Pokemon Region Explorer</p>
+<p class="text-sm text-on-surface-variant">Team Members: Uwais, Sakshi Chavan | Goa College of Engineering</p>
+<p class="font-label-caps text-[10px] uppercase text-on-surface-variant">&copy; 2026 Multimedia Mini Project</p>
 </div>
 </footer>
 </main>
-<!-- Bottom Navigation for Mobile -->
-<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface/80 backdrop-blur-xl border-t border-white/5 flex justify-around items-center py-3 z-50">
-<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
-<span class="material-symbols-outlined">home</span>
-<span class="text-[10px] font-label-caps">Home</span>
-</a>
-<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
-<span class="material-symbols-outlined">charging_station</span>
-<span class="text-[10px] font-label-caps">Dex</span>
-</a>
-<div class="relative -mt-8">
-<div class="w-14 h-14 bg-gradient-to-tr from-primary to-secondary-container rounded-full flex items-center justify-center shadow-lg shadow-primary/30 border-4 border-background">
-<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">swords</span>
-</div>
-</div>
-<a class="flex flex-col items-center gap-1 text-primary" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">military_tech</span>
-<span class="text-[10px] font-label-caps">Gyms</span>
-</a>
-<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
-<span class="material-symbols-outlined">person</span>
-<span class="text-[10px] font-label-caps">Profile</span>
-</a>
-</nav>
 <script src="../assets/js/app.js"></script>
 <script src="../assets/js/gyms.js"></script>
 </body></html>
