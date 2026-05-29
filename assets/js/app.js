@@ -84,21 +84,15 @@
   }
 
   function highlightActiveNav() {
-    const path = window.location.pathname;
-    const map = [
-      { match: '/home_pok_mon_region_explorer', href: ROUTES.home },
-      { match: '/region_explorer', href: ROUTES.regions },
-      { match: '/pok_dex_dashboard', href: ROUTES.pokedex },
-      { match: '/battle_arena_simulator', href: ROUTES.arena },
-      { match: '/multimedia_gallery', href: ROUTES.gallery },
-      { match: '/audio_experience_room', href: ROUTES.studio },
-      { match: '/gym_leader_showcase', href: ROUTES.gyms },
-    ];
+    const normalizePath = (value) => {
+      const path = new URL(value, window.location.origin).pathname;
+      return path.endsWith('/') ? path : `${path}/`;
+    };
+    const activePath = normalizePath(window.location.pathname);
     document.querySelectorAll('aside nav a, header nav a').forEach((link) => {
       const href = link.getAttribute('href');
       if (!href || href === '#') return;
-      const active = map.some((m) => path.includes(m.match.replace(/^\//, '')) && href.includes(m.match.split('/').filter(Boolean)[0]));
-      if (active) {
+      if (normalizePath(href) === activePath) {
         link.classList.add('bg-primary-container/20', 'text-primary-container', 'font-bold');
       }
     });

@@ -146,7 +146,7 @@
     grid.innerHTML = '<div class="col-span-full text-center py-12 text-primary animate-pulse font-label-caps">Syncing with PokéAPI...</div>';
 
     try {
-      allPokemon = await API.getPokemonList(24, 0);
+      allPokemon = await API.getPokemonList(80, 0);
       grid.innerHTML = '';
       allPokemon.forEach((p) => grid.appendChild(renderCard(p)));
       applyFilters();
