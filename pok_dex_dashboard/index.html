@@ -145,18 +145,85 @@
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-10">
 <div class="flex items-center gap-4">
 <img src="../Vector images/pokeball.png" alt="Pokéball" class="w-10 h-10"/>
-<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 drop-shadow-sm">Advanced Database</h1>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 drop-shadow-sm">Pokemon Database</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Accessing encrypted files for Global Species Registry. Current sector: Kanto-Galar Multi-link.</p>
 </div>
 <div class="flex gap-4">
-<button class="flex items-center gap-2 bg-surface-container-highest px-6 py-3 rounded-full text-on-surface hover:bg-primary/20 hover:text-primary transition-all border border-outline-variant">
+<!-- <button class="flex items-center gap-2 bg-surface-container-highest px-6 py-3 rounded-full text-on-surface hover:bg-primary/20 hover:text-primary transition-all border border-outline-variant">
 <span class="material-symbols-outlined">filter_list</span>
 <span class="font-label-caps text-label-caps">Filter Protocol</span>
-</button>
-<button class="flex items-center gap-2 bg-primary px-8 py-3 rounded-full text-on-primary font-bold hover:brightness-110 shadow-lg shadow-primary/20 transition-all">
+</button> -->
+<!-- <button id="syncLocalBtn" type="button" class="flex items-center gap-2 bg-primary px-8 py-3 rounded-full text-on-primary font-bold hover:brightness-110 shadow-lg shadow-primary/20 transition-all">
 <span class="material-symbols-outlined">bolt</span>
 <span class="font-label-caps text-label-caps">Sync Local</span>
-</button>
+</button> -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const syncLocalBtn = document.getElementById("syncLocalBtn");
+    const DASHBOARD_STORAGE_KEY = "pok_dex_dashboard_state";
+
+    function getDashboardState() {
+      const fields = {};
+
+      document.querySelectorAll("input, select, textarea").forEach((field) => {
+        if (!field.id && !field.name) return;
+
+        const key = field.id || field.name;
+        fields[key] = field.type === "checkbox" ? field.checked : field.value;
+      });
+
+      return {
+        fields,
+        scrollY: window.scrollY,
+        syncedAt: new Date().toISOString()
+      };
+    }
+
+    function restoreDashboardState() {
+      const savedState = localStorage.getItem(DASHBOARD_STORAGE_KEY);
+      if (!savedState) return;
+
+      try {
+        const state = JSON.parse(savedState);
+
+        Object.entries(state.fields || {}).forEach(([key, value]) => {
+          const field = document.getElementById(key) || document.querySelector(`[name="${key}"]`);
+          if (!field) return;
+
+          if (field.type === "checkbox") {
+            field.checked = value;
+          } else {
+            field.value = value;
+          }
+
+          field.dispatchEvent(new Event("input", { bubbles: true }));
+          field.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+
+        if (typeof state.scrollY === "number") {
+          window.scrollTo(0, state.scrollY);
+        }
+      } catch (error) {
+        localStorage.removeItem(DASHBOARD_STORAGE_KEY);
+      }
+    }
+
+    syncLocalBtn?.addEventListener("click", () => {
+      const buttonLabel = syncLocalBtn.querySelector(".font-label-caps");
+
+      localStorage.setItem(DASHBOARD_STORAGE_KEY, JSON.stringify(getDashboardState()));
+
+      if (!buttonLabel) return;
+
+      buttonLabel.textContent = "Synced";
+      setTimeout(() => {
+        buttonLabel.textContent = "Sync Local";
+      }, 1200);
+    });
+
+    restoreDashboardState();
+  });
+</script>
 </div>
 </div>
 <!-- Bento Filters -->

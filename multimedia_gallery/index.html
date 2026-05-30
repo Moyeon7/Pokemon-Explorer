@@ -39,6 +39,54 @@
                 radial-gradient(circle at 74% 62%, rgba(0, 227, 253, 0.13), transparent 38%),
                 linear-gradient(135deg, rgba(27, 31, 46, 0.9), rgba(10, 13, 28, 0.95));
         }
+        .banner-section {
+            padding: 32px 16px 48px;
+        }
+        .banner-wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        .banner-title {
+            margin-bottom: 20px;
+            font-family: Sora, sans-serif;
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            line-height: 1.15;
+            font-weight: 800;
+            color: #8fd6ff;
+        }
+        .banner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .banner-card {
+            border: 1px solid rgba(143, 214, 255, 0.28);
+            border-radius: 8px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.04);
+            transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+        }
+        .banner-card:hover {
+            border-color: #00e3fd;
+            box-shadow:
+                0 0 14px rgba(0, 227, 253, 0.75),
+                0 0 34px rgba(250, 199, 0, 0.36);
+            transform: translateY(-3px);
+        }
+        .banner-card img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+        .banner-note {
+            margin-top: 18px;
+            /* max-width: 780px; */
+            text-align: center;
+            width: 100%;
+            color: #bcc8d1;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
     </style>
 <script id="tailwind-config">
         tailwind.config = {
@@ -150,18 +198,18 @@
 <main class="flex-1 px-gutter py-12">
 <!-- Page Header -->
 <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-<div class="max-w-2xl flex items-center gap-4">
+<div class="w-full flex items-center gap-4">
 <img src="../Vector images/pokeball.png" alt="Pokéball" class="w-10 h-10"/>
 <h1 class="font-display-lg text-display-lg text-primary mb-4">Studio Media</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant">An immersive collection of regional landscapes, legendary encounters, and precision-engineered trainer gear renders.</p>
 </div>
 <!-- Filters -->
-<div class="flex flex-wrap gap-2">
+<!-- <div class="flex flex-wrap gap-2">
 <button class="px-6 py-2 rounded-full bg-primary-container text-on-primary-container font-label-caps text-label-caps border border-primary/50 shadow-[0_0_10px_rgba(0,191,255,0.4)]">All Works</button>
 <button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps border border-white/5 hover:bg-white/10 transition-all">Wallpapers</button>
 <button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps border border-white/5 hover:bg-white/10 transition-all">3D Renders</button>
 <button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps border border-white/5 hover:bg-white/10 transition-all">Fan Art</button>
-</div>
+</div> -->
 </div>
 <!-- Featured 3D Pokeball Render -->
 <section class="pokeball-showcase mb-12 overflow-hidden rounded-xl border border-white/10 glass-panel shadow-[0_0_60px_rgba(0,191,255,0.12)]">
@@ -199,68 +247,109 @@
 <span class="font-label-caps text-[10px] uppercase text-on-surface-variant">Class</span>
 <p class="mt-2 font-stats-num text-tertiary">Standard</p>
 </div>
-<div class="rounded-lg border border-white/10 bg-white/5 p-4">
+<!-- <div class="rounded-lg border border-white/10 bg-white/5 p-4">
 <span class="font-label-caps text-[10px] uppercase text-on-surface-variant">View</span>
 <p class="mt-2 font-stats-num text-secondary-container">Auto Spin</p>
+</div> -->
 </div>
 </div>
 </div>
+    </section>
+
+    <section class="banner-section" aria-labelledby="bitmap-banner-title">
+      <div class="banner-wrap">
+        <h2 id="bitmap-banner-title" class="banner-title">Bitmap Image Banners</h2>
+        <div class="banner-grid">
+          <div class="banner-card">
+            <img src="../bitmap_images/1.png" alt="Pokemon bitmap banner artwork">
+          </div>
+          <div class="banner-card">
+            <img src="../bitmap_images/2.png" alt="Pokemon bitmap banner artwork">
+          </div>
+        </div>
+        <p class="banner-note">
+          These banners are bitmap images, built from fixed pixels rather than scalable paths. They preserve rich colors,
+          texture, and detail, making them ideal for polished Pokemon-themed artwork and display graphics.
+        </p>
+      </div>
+    </section>
+<div class="mb-8">
+<p class="font-label-caps text-label-caps text-tertiary uppercase">Local Collection</p>
+<h2 class="mt-3 font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">Fan Art Gallery</h2>
 </div>
-</section>
 <!-- Masonry Grid -->
 <div class="masonry-grid">
-<!-- Item 1: Wide Render -->
+<!-- Item 1: Sylveon -->
 <div class="masonry-item group relative overflow-hidden rounded-xl border border-white/10 glass-panel hover:scale-[1.02] hover:border-tertiary transition-all duration-300">
-<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="A sprawling panoramic digital render of a futuristic Neo-Tokyo styled Pokémon City at sunset. Neon cyan and electric purple light up the high-tech skyscrapers while silhouettes of flying Pokémon traverse the orange-tinted clouds. The style is cinematic and atmospheric with deep blue shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAcyVzpsjDeuz30x-8kUbkOVpU3-mugS507XjAzuDW1xpmrW9f3s5zL5uDo0MiKaA3j5BKrAwOiwdlphc-5mR7BN_WWVYF5zaTcVSyR7ayX9__FpTlPFyG1uMyOYS-R1uke_OScbXai2LBPA4yM9kABqswIDY_EzqbgKiOqOs28DojtosM5jiUw5kVsZJlCedSC18fCB1R9p6yZTcEGLn6FJKMLX3bQwSpDlUqCOaQoCHiVW2noKKsbgDEybt9L_rAkvhsbCu0QWPq"/>
+<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="Pokemon fan art image from the local fan art collection." src="../fan_art/1.jfif"/>
 <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
-<span class="bg-secondary-container text-on-secondary-container text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">3D Render</span>
-<h3 class="font-headline-md text-headline-md text-on-surface">Neo-Celadon Nights</h3>
-<p class="text-sm text-primary">By Artist X-71</p>
+<span class="bg-primary-container text-on-primary-container text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Fairy Portrait</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Sylveon Butterfly Glow</h3>
+<p class="text-sm text-primary">Pastel ribbons, soft eyes, and luminous butterfly light.</p>
 </div>
 </div>
-<!-- Item 2: Portrait Wallpaper -->
+<!-- Item 6: Mew -->
 <div class="masonry-item group relative overflow-hidden rounded-xl border border-white/10 glass-panel hover:scale-[1.02] hover:border-tertiary transition-all duration-300">
-<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="An abstract cinematic portrait of a legendary bird Pokémon composed of glowing energy particles. The background is a deep, layered navy space with floating technical UI elements. Vibrant yellow and electric blue lightning streaks across the composition, creating a sense of intense power and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOTU2qLni0t4XJpCOvbDP80XmuNzpD2qACFFkm7eOh4m4nJe3UnADBvB6A_6-VqWctsf1uq1-KYX0K-lSxcv3nyyusrZWkp9ORkfy4blbMO6ENf10LPrn466erNFsVoqZjKLgA3bxfuWdQaUwttMPJdEPotVwYUwT_LZcJNbhnMOJcDduG_1v-oS6BMqimLbxmY0iy1RLyLWzMd8WEU1X7q8Tc2sOEzuxE0uKcSaUH7akCJA4DKdbvoDGmzfGKxdv6ZhdzTczphAPn"/>
+<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="Pokemon fan art image from the local fan art collection." src="../fan_art/6.jfif"/>
 <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
-<span class="bg-primary-container text-on-primary-container text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Wallpaper</span>
-<h3 class="font-headline-md text-headline-md text-on-surface">Voltage Surge</h3>
-<p class="text-sm text-primary">Kanto Division Archives</p>
+<span class="bg-tertiary text-on-tertiary text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Mythic Glow</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Mew Prism Drift</h3>
+<p class="text-sm text-primary">A bright mythical pose surrounded by cosmic color streaks.</p>
 </div>
 </div>
-<!-- Item 3: Square Fan Art -->
+<!-- Item 3: Lucario -->
 <div class="masonry-item group relative overflow-hidden rounded-xl border border-white/10 glass-panel hover:scale-[1.02] hover:border-tertiary transition-all duration-300">
-<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="A stylized minimalist digital illustration of a fire-type starter Pokémon sitting in a lush, luminous jungle glade. The lighting is soft and ethereal with firefly-like embers floating in the air. The color palette features warm oranges, deep teals, and soft golds in a high-production anime editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlriwA2WPjbJQFbM0myu4cEwsTahAHTWbFye9nRp-zdEL8bZzfcSu6EwkTmIj5oGn7Dv0HAfj-kCYHKYZbjdHg-oF-vjWmG0_hF15-_-0WbSrDlN7yNe89LP5kvZjCT0T4qkgOocCxJVxUdCYT-KZvAj-8m7VcipP6i9hHRKwAby_CdTQqMXzQmCNU-tr1gC5MFAQFsAbB7r6vMOXaCt0FSl-9GCIe7-_Oe2dle2urpyw_dwUHRMXCAgJwOp_qNX_HeU17o6JMD42M"/>
+<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="Pokemon fan art image from the local fan art collection." src="../fan_art/3.webp"/>
 <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
-<span class="bg-tertiary text-on-tertiary text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Fan Art</span>
-<h3 class="font-headline-md text-headline-md text-on-surface">Echoes of Ember</h3>
-<p class="text-sm text-primary">Studio G-09</p>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Aura Battle</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Lucario Aura Burst</h3>
+<p class="text-sm text-primary">Blue energy shards explode around a charging Lucario.</p>
 </div>
 </div>
-<!-- Item 4: Detail Gear Render -->
+<!-- Item 4: Gardevoir -->
 <div class="masonry-item group relative overflow-hidden rounded-xl border border-white/10 glass-panel hover:scale-[1.02] hover:border-tertiary transition-all duration-300">
-<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="A macro-photography style render of a high-tech trainer's wrist device. The device features a holographic display projected into the air, showing complex Pokémon data. The materials include carbon fiber and brushed titanium with blue LED indicators. The mood is sophisticated and technophile-focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXdhmH9Ud0VTk8TvHHEtbtR89NT4OL27RTV_fN4W1v4fP1LaqElgbuWDcvXuFZh2ewNfYrHKupf8evEqnFW_MxsWjrs9sABjCk1KJFv1q0EdhtX97jtlKIdKAKRnfDsuexey4Tr3o_gchxQFhDVKCOm4dZm1dvvb68i15TJNnSaZRV7rtovWrB_oFnqVXx5u9zGZmuR9kZoWAcHu4KbihPbB2aMLMQ_uXXCVdaqE-98Pl64s6_LpC5KwO1FdpPJwXAiXLrBZwDWFth"/>
+<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="Pokemon fan art image from the local fan art collection." src="../fan_art/4.webp"/>
 <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
-<span class="bg-secondary-container text-on-secondary-container text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">3D Render</span>
-<h3 class="font-headline-md text-headline-md text-on-surface">HUD Interface Mark IV</h3>
-<p class="text-sm text-primary">Sylph Co. R&amp;D</p>
+<span class="bg-primary-container text-on-primary-container text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Moonlit Water</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Gardevoir Moonlit Tide</h3>
+<p class="text-sm text-primary">A graceful water-lit scene under a glowing blue moon.</p>
 </div>
 </div>
-<!-- Item 5: Nature Landscape -->
+<!-- Item 5: Umbreon -->
 <div class="masonry-item group relative overflow-hidden rounded-xl border border-white/10 glass-panel hover:scale-[1.02] hover:border-tertiary transition-all duration-300">
-<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="A vibrant, abstract landscape representing the ethereal Distortion World. Gravitational anomalies pull floating islands into impossible angles while purple and pink nebulae swirl in the deep space background. The visual style is hyper-saturated and luminous, creating a sense of infinite, alien mystery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwyuywhEOSM3_ZtmsEkzCzLvQKvrm7uwxcAv9Adft9ifrThoMne6n8-E52wmIA5wkblpBuqmCZ5wUUvtA9_su68u-Av112XGib1uxtSRRmp_B9Ntf8lmkGVEKYRJvtpQxuk9158yB-R0uMfmGLsPXWk7e4JUna4GiHybY_lvJtjeZZz2aBqX6j1n6wcD7ONBW06SquDp34hFMrxz82nLlZFMoGjU58TincKnDvVvm4Bf9l2YtbIZxfAm3MlhHpbYW5RnEsgybY6bAw"/>
+<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="Pokemon fan art image from the local fan art collection." src="../fan_art/5.jfif"/>
 <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
-<span class="bg-primary-container text-on-primary-container text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Wallpaper</span>
-<h3 class="font-headline-md text-headline-md text-on-surface">Dimensional Breach</h3>
-<p class="text-sm text-primary">Origin Research Hub</p>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Crystal Night</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Umbreon Crystal Cave</h3>
+<p class="text-sm text-primary">Neon rings and gemstone reflections in a dark cavern.</p>
 </div>
 </div>
-<!-- Item 6: Character Portrait -->
+
+<!-- Item 2: Ash and Greninja -->
 <div class="masonry-item group relative overflow-hidden rounded-xl border border-white/10 glass-panel hover:scale-[1.02] hover:border-tertiary transition-all duration-300">
-<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="A dramatic profile silhouette of a mysterious elite trainer standing against a blinding neon cyan light source. Their high-collared techwear jacket features glowing seams. Particles of digital dust float in the air, captured in sharp focus. The lighting is high-contrast and evokes a feeling of high-stakes competition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcEWYTPU6qFd_uW7dY0HZWVBN5YhTH9BtahAY9rrjjAq1cY7PYFlU8WJEomilAUtNKZVkP40hD5w9xeOLB9SfEoQXPN_cLwmbSFGVx-w5r5kOkKrQuQIKeXZfY8eUtBKaqt4BDk2-2K0_WShvYnSoEaaKSWUezi053DTIkcz_-WcWNVjRapmuPS3ZKyrNtoO7Pn92wDeO7mXVbAp6JTYMebSM1ENG3IjIeW6mGhe6e9nhf_Pu0qEGe_3dV2ZOjn6uvNHwGz84E5uau"/>
+<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="Pokemon fan art image from the local fan art collection." src="../fan_art/2.webp"/>
 <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
-<span class="bg-tertiary text-on-tertiary text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Fan Art</span>
-<h3 class="font-headline-md text-headline-md text-on-surface">The Champion's Shadow</h3>
-<p class="text-sm text-primary">Aura Artists Guild</p>
+<span class="bg-tertiary text-on-tertiary text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Trainer Bond</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Ash & Greninja Resolve</h3>
+<p class="text-sm text-primary">A dramatic partnership portrait framed in warm battle light.</p>
+</div>
+</div>
+<!-- Item 7: Blastoise -->
+<div class="masonry-item group relative overflow-hidden rounded-xl border border-white/10 glass-panel hover:scale-[1.02] hover:border-tertiary transition-all duration-300">
+<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="Pokemon fan art image from the local fan art collection." src="../fan_art/7.webp"/>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-primary-container text-on-primary-container text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Water Power</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Blastoise Meteor Surf</h3>
+<p class="text-sm text-primary">Starlit cannons, blue fire, and rippling water energy.</p>
+</div>
+</div>
+<!-- Item 8: Greninja -->
+<div class="masonry-item group relative overflow-hidden rounded-xl border border-white/10 glass-panel hover:scale-[1.02] hover:border-tertiary transition-all duration-300">
+<img class="w-full h-auto brightness-90 group-hover:brightness-100 transition-all" data-alt="Pokemon fan art image from the local fan art collection." src="../fan_art/8.webp"/>
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-secondary-container text-on-secondary-container text-[10px] px-2 py-0.5 rounded-full font-bold mb-2 inline-block uppercase">Abyss Strike</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Greninja Underwater Dive</h3>
+<p class="text-sm text-primary">A focused underwater rush with bubbles and blade-like light.</p>
 </div>
 </div>
 </div>
@@ -282,13 +371,13 @@
 </button>
 <div class="flex h-full flex-col md:flex-row">
 <div class="flex-1 bg-black/40 flex items-center justify-center">
-<img class="max-w-full max-h-full object-contain p-8" data-alt="A sprawling panoramic digital render of a futuristic Neo-Tokyo styled Pokémon City at sunset. Neon cyan and electric purple light up the high-tech skyscrapers while silhouettes of flying Pokémon traverse the orange-tinted clouds." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBywHXjgS8dpcXYeDcirH659ibpKgVTzIyg169VCm3O6cEKCaxRG_BSGbGozXbF150RwBMIwiy1UU12soGD_s8yke8gwQXOQq9ftCpRN-eHy95Cr9Z1hL2Ix75dA5y8rbM8oex2oxcLmyfdWxbWwr6TBOHwRFomNlGAfQgofOqiHUV_nRFzb4G_bhbsTYxyPZx-hEac37rb5h6pfGPn6i0QALb3zUrpsMAnHA5sD1hOEZRJuCCsSLIv5iWjmKWLJAd0QbOhsFJc5uvD"/>
+<img class="max-w-full max-h-full object-contain p-8" data-alt="Pokemon fan art image from the local fan art collection." src="../fan_art/1.jfif"/>
 </div>
 <div class="w-full md:w-80 p-8 border-l border-white/10 flex flex-col gap-6">
 <div>
 <span class="font-label-caps text-label-caps text-primary mb-2 block uppercase">Current Selection</span>
-<h2 class="font-headline-md text-headline-md text-on-surface">Neo-Celadon Nights</h2>
-<p class="text-on-surface-variant text-sm mt-2">Captured during the Phase 4 Dusk Simulation.</p>
+<h2 class="font-headline-md text-headline-md text-on-surface">Sylveon Butterfly Glow</h2>
+<p class="text-on-surface-variant text-sm mt-2">Pastel ribbons, soft eyes, and luminous butterfly light.</p>
 </div>
 <div class="space-y-4">
 <div class="flex items-center justify-between">
@@ -311,3 +400,5 @@
 <script src="../assets/js/app.js"></script>
 <script src="../assets/js/gallery.js"></script>
 </body></html>
+
+
