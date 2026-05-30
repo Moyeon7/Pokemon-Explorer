@@ -148,8 +148,8 @@
 <img src="../Vector images/pokeball.png" alt="Pokéball" class="w-10 h-10"/>
 <span class="font-label-caps text-tertiary text-label-caps tracking-widest">NOW BROADCASTING</span>
 </div>
-<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">Eon Flute Melodies</h1>
-<p class="text-on-surface-variant font-body-lg mb-8 max-w-xl">A panoramic auditory journey across the Hoenn region skies. Experience the ethereal resonance of the Latios and Latias themes in full 32-bit depth.</p>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">Pokémon Theme Song</h1>
+<p class="text-on-surface-variant font-body-lg mb-8 max-w-xl">The iconic opening theme that started every trainer's journey. Press play for the original Pokémon theme in full quality.</p>
 <!-- Equalizer Animation Simulation -->
 <div class="flex items-end gap-1 h-12 mb-8 justify-center md:justify-start">
 <div class="equalizer-bar h-1/2"></div>
@@ -175,7 +175,7 @@
               Add to Queue
             </button>
 </div>
-<audio id="mainAudio" src="../assets/audio/eon-flute-melodies.mp3" preload="auto"></audio>
+<audio id="mainAudio" data-src="audios/Pokemon-Theme-Song.mp3" data-title="Pokémon Theme Song" data-subtitle="KANTO CLASSICS • ORIGINAL" preload="metadata"></audio>
 </div>
 </section>
 <!-- Bento Grid Experience -->
@@ -191,47 +191,32 @@
 </div>
 <div class="space-y-2">
 <!-- Playlist Item -->
-<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10" data-audio="cynthia-encounter.mp3">
+<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10" data-audio="Pokemon-Theme-Song.mp3">
 <div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center relative">
 <span class="material-symbols-outlined text-on-surface-variant group-hover:hidden">music_note</span>
 <span class="material-symbols-outlined text-primary hidden group-hover:block" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
 </div>
 <div class="flex-1">
-<p class="font-bold text-on-surface">Cynthia Encounter (Piano Remix)</p>
-<p class="text-sm text-on-surface-variant">Sinnoh Archives • 03:42</p>
+<p class="font-bold text-on-surface">Pokémon Theme Song</p>
+<p class="text-sm text-on-surface-variant">Kanto Classics • Original</p>
 </div>
 <div class="flex items-center gap-6">
-<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">favorite</span>
+<button type="button" class="favorite-btn material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors p-1" aria-label="Add to favorites" aria-pressed="false">favorite</button>
 <span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
 </div>
 </div>
 <!-- Playlist Item -->
-<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10" data-audio="ghetsis-theme.mp3">
+<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10" data-audio="Pokemon-Champions.mp3">
 <div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center">
 <span class="material-symbols-outlined text-on-surface-variant group-hover:hidden">music_note</span>
 <span class="material-symbols-outlined text-primary hidden group-hover:block" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
 </div>
 <div class="flex-1">
-<p class="font-bold text-on-surface">Ghetsis Theme (Orchestral)</p>
-<p class="text-sm text-on-surface-variant">Unova Depths • 04:15</p>
+<p class="font-bold text-on-surface">Pokémon Champions</p>
+<p class="text-sm text-on-surface-variant">Championship Mix • Epic</p>
 </div>
 <div class="flex items-center gap-6">
-<span class="material-symbols-outlined text-primary transition-colors" style="font-variation-settings: 'FILL' 1;">favorite</span>
-<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
-</div>
-</div>
-<!-- Playlist Item -->
-<div class="group flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/10" data-audio="reds-theme.mp3">
-<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center">
-<span class="material-symbols-outlined text-on-surface-variant group-hover:hidden">music_note</span>
-<span class="material-symbols-outlined text-primary hidden group-hover:block" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
-</div>
-<div class="flex-1">
-<p class="font-bold text-on-surface">Red's Theme (Summit Mix)</p>
-<p class="text-sm text-on-surface-variant">Mt. Silver Peaks • 05:01</p>
-</div>
-<div class="flex items-center gap-6">
-<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">favorite</span>
+<button type="button" class="favorite-btn material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors p-1" aria-label="Add to favorites" aria-pressed="false">favorite</button>
 <span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
 </div>
 </div>
@@ -247,28 +232,28 @@
 <div class="grid grid-cols-2 gap-3">
 <button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-primary/20 hover:border-primary transition-all border border-white/5 group" data-cry="pikachu-cry.mp3">
 <div class="w-12 h-12 rounded-full overflow-hidden mb-1">
-<img class="w-full h-full object-cover" data-alt="A highly detailed close-up of a Pikachu-inspired creature with realistic fur textures and electric sparks dancing around its cheeks. The lighting is cinematic with a strong blue and yellow neon contrast against a dark, tech-inspired background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiSFjkYJevm-fd26pE7fwsGb89WNoJCqOHUKW08g2dF1oj4r1N4m-iprL-TijKghRwtGcra0swkMrPB4uJQOOanOah7aDpi74ARlwX3kZUNtI-KmoeceuiCmjxXJu6pPx00nJknltbRLH8EDb63pK2pn9kYlrBoB6xanFjEKWuLcgN55cPapR1OnrEABWKECBe2mwTFKBAhCQfwR5oQpwfMM1ic6KPol8nBymr_VCLpb-B4XQ44cIzTzs-cosphVxEQ_jE8GLlh6B-"/>
+<img class="w-full h-full object-cover" alt="Pikachu" src="../bitmap_images/pikachu.webp"/>
 </div>
 <span class="text-[10px] font-bold text-on-surface">PIKACHU</span>
 <span class="material-symbols-outlined text-primary group-active:scale-125 transition-transform">volume_up</span>
 </button>
 <button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-secondary/20 hover:border-secondary transition-all border border-white/5 group" data-cry="mew-cry.mp3">
 <div class="w-12 h-12 rounded-full overflow-hidden mb-1">
-<img class="w-full h-full object-cover" data-alt="A stylized, glowing psychic creature floating in a star-filled nebula. The creature is translucent with pink and purple hues, and the surrounding environment is filled with cosmic energy and floating crystals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0zBl8HYVxrToJXPleSo1dki0ZOJxnyOk2NEzXL5o2oy6gApumX6Qx48dJ4_hhqrYmEKNe40PHjHdsiuHCZjokRcX7wW5k9kt9jbJz-CCUZGIrda6HjP7y-5vXkFT2XE3rVnZMXY73iF1rNX0oU6MdEGm0n77XIPs6prk-MBXy7e2UyE5PmOOIblwDq3ybyZKYh9l4GgFz3r4lTNRLj0nOa1-oYHaexXVjHr5r38t29bbUxxTwAxbjQCOLRhdYmsN2jYpULknvxNLA"/>
+<img class="w-full h-full object-cover" alt="Mew" src="../bitmap_images/mew.webp"/>
 </div>
 <span class="text-[10px] font-bold text-on-surface">MEW</span>
 <span class="material-symbols-outlined text-secondary group-active:scale-125 transition-transform">volume_up</span>
 </button>
 <button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-error/20 hover:border-error transition-all border border-white/5 group" data-cry="charizard-cry.mp3">
 <div class="w-12 h-12 rounded-full overflow-hidden mb-1">
-<img class="w-full h-full object-cover" data-alt="A majestic fire-breathing dragon creature standing atop a volcanic cliff. The lighting is dramatic, dominated by the fiery glow of lava and orange embers against a moonlit sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbOOXVXAJMu1sEY4_ivY-TO2RDU4O5dvhnAyklansJ5iR8pN0hxGIwyIeOSuITo4Ytg8KWrnGwJaZoPRLfONsMrB_0SLWmVjil8ogQXtVB9Qd59X64SxkA-7Fnj8U30jB5avBBsIsM63tihDietXJTdw26df0cFeQZC3x2EV919IIUlO3WZuIo4S-Z83yJs9G2SHjLNtvUSFt2roikpAkGTtgc9X4SAiHIk7ZT7cMc-tiTtdyXVfLdMx8gvzW3buDy_SbSi7pdBeYI"/>
+<img class="w-full h-full object-cover" alt="Charizard" src="../bitmap_images/charizard.webp"/>
 </div>
 <span class="text-[10px] font-bold text-on-surface">CHARIZARD</span>
 <span class="material-symbols-outlined text-error group-active:scale-125 transition-transform">volume_up</span>
 </button>
 <button class="bg-surface-container-highest p-4 rounded-2xl flex flex-col items-center gap-2 hover:bg-tertiary/20 hover:border-tertiary transition-all border border-white/5 group" data-cry="darkrai-cry.mp3">
 <div class="w-12 h-12 rounded-full overflow-hidden mb-1">
-<img class="w-full h-full object-cover" data-alt="A sleek, dark legendary creature with glowing red patterns on its body, standing in a futuristic rain-slicked city. The atmosphere is heavy with atmosphere, neon lights reflecting on the wet pavement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpMSBWM2fY4q1T1Dxm__U7F5Soq_c2AVupG3q8MFGAsfv1kfz5-0n86BPkmZ6OYLT9enoAJQZbld4PTrJ8ZzuotjAxcPd-U24Y5482NKcnwszr7cGBF4dMEhsqcxVLt5yXYkDaf5ecvoqZoXn8OzyTb3jfeb4lG4I0_cyfoO_Zc6H0r4SaE-Mplg_H2ykZg0m1SQSlIpGXFEpSnycoTIq01VXHZfpcw2imupof3QZNXUOtHZnBXunJDD0fss8iFWisBNTNrE5X2Pgn"/>
+<img class="w-full h-full object-cover" alt="Darkrai" src="../bitmap_images/Darkrai.jfif"/>
 </div>
 <span class="text-[10px] font-bold text-on-surface">DARKRAI</span>
 <span class="material-symbols-outlined text-tertiary group-active:scale-125 transition-transform">volume_up</span>
@@ -276,7 +261,7 @@
 </div>
 </div>
 <!-- Quick Controls Widget -->
-<div class="glass-effect rounded-[2rem] p-6 bg-gradient-to-br from-primary/10 to-transparent">
+<!-- <div class="glass-effect rounded-[2rem] p-6 bg-gradient-to-br from-primary/10 to-transparent">
 <div class="flex items-center gap-4 mb-4">
 <div class="w-2 h-2 rounded-full bg-primary neon-pulse animate-pulse"></div>
 <span class="font-label-caps text-[10px]">SYSTEM STATUS: OPTIMAL</span>
@@ -289,66 +274,8 @@
 <button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors">cast</button>
 </div>
 </div>
-</div>
-<!-- Regional Ambience (Wide Bento) -->
-<div class="md:col-span-12 glass-effect rounded-[2rem] p-8 overflow-hidden">
-<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-<div>
-<h2 class="font-headline-md text-headline-md text-secondary">Region Atmos</h2>
-<p class="text-on-surface-variant">Ambient environmental textures for deep focus.</p>
-</div>
-<div class="flex gap-2">
-<button class="bg-white/5 p-2 rounded-lg hover:bg-white/10 transition-all"><span class="material-symbols-outlined">grid_view</span></button>
-<button class="bg-white/5 p-2 rounded-lg hover:bg-white/10 transition-all"><span class="material-symbols-outlined">view_list</span></button>
-</div>
-</div>
-<div class="flex gap-6 overflow-x-auto pb-4 hide-scrollbar">
-<!-- Region Card -->
-<div class="min-w-[280px] group cursor-pointer">
-<div class="relative rounded-2xl overflow-hidden mb-4 h-48 border border-white/10 transition-all group-hover:scale-105">
-<img class="w-full h-full object-cover" data-alt="A tranquil, misty forest path at dawn with soft golden light filtering through ancient trees. The style is painterly and atmospheric, with subtle particle effects suggesting forest spores and morning dew in a high-fidelity fantasy game world." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkNYGVDQeHyNtDvmyWqPVSysyps2NdzXaNeaSn0SAm-ZiXRjqPXEYmc7NkEEc3Gl6ar6kMCKHsHK9a8g65NhtpLaEf--GNyJRhONcaFr8_syMTsN6WPb0kFQNVYqoABn5zPtJQaHnKZVeMa2fOVjQLF1wwCOqsRvB5Zgt3dpc-I0u3JEsHIvh6Nfg7vDP8g3NeAjIOaBO7FMbMGdrRHlDTjd8Rb53BVQdIDszAqT41OfazjTlYJVDqNhgDsD9LmdbGfM3Uo3v97Jy_"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-<div class="absolute bottom-4 left-4">
-<span class="font-label-caps text-xs text-primary">KANTO</span>
-<p class="font-bold text-white">Viridian Forest Wind</p>
-</div>
-</div>
-</div>
-<!-- Region Card -->
-<div class="min-w-[280px] group cursor-pointer">
-<div class="relative rounded-2xl overflow-hidden mb-4 h-48 border border-white/10 transition-all group-hover:scale-105">
-<img class="w-full h-full object-cover" data-alt="A stunning tropical coastline at dusk with bioluminescent waves gently lapping against white sand. The sky is a deep indigo filled with constellations, creating a serene and magical island atmosphere inspired by Alola's natural beauty." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwPGiii0_4ZicZ1vfSZn5Jupob2nl0XZqfeGZe8f6FPmB7hNUqX5soDbPqN6lmKfKPZT7HLcLKvHGXBsoh6jUFAsh5rR_qkrNA3yBpsTcR2PvwQEYe4hG0M2z8s77UujeB1i7l7f4aBOSjHq3jZpcdubUM0bTlYmVGNnI5f9ew3URu3pXD2ohtnSyBtOL9YS1aWrp8V9HyAS0xt1E3ft-oZoxeSpI00tTp1XujdJd_TC0CpRSVMcPH-UMa7-J78nGn2wNGyan9ALmF"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-<div class="absolute bottom-4 left-4">
-<span class="font-label-caps text-xs text-secondary">ALOLA</span>
-<p class="font-bold text-white">Melemele Tide</p>
-</div>
-</div>
-</div>
-<!-- Region Card -->
-<div class="min-w-[280px] group cursor-pointer">
-<div class="relative rounded-2xl overflow-hidden mb-4 h-48 border border-white/10 transition-all group-hover:scale-105">
-<img class="w-full h-full object-cover" data-alt="A snowy mountain peak towering above a sea of clouds, illuminated by the cold, brilliant light of a winter sun. The scene is crisp and high-definition, capturing the vast, lonely majesty of Mt. Coronet in the Sinnoh region." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNEOsHUZ7oCIaP0Af4urTfyQHFCjunyaD76caPTGEw0tc3sg6K-vN4Tq4AODDHBnX_Qpu65s76AlflRmO-ulOf95xOXDJAsiyN1RANSGRLSA1M0Cp55j7ahtLdqZzgINa6ykFaFfn4WmbcXfme5tMKgCKxYJw-IomI6SLe_dEg6r70dMuLATj7yiBC1OG-3qOb31vD1Q38Fuek7P0bybOAMc0IurcAkrf0if0F7Y8ldMnGP-7YodUET6CLd-Ic4690qusozqURlxjR"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-<div class="absolute bottom-4 left-4">
-<span class="font-label-caps text-xs text-tertiary">SINNOH</span>
-<p class="font-bold text-white">Mt. Coronet Gale</p>
-</div>
-</div>
-</div>
-<!-- Region Card -->
-<div class="min-w-[280px] group cursor-pointer">
-<div class="relative rounded-2xl overflow-hidden mb-4 h-48 border border-white/10 transition-all group-hover:scale-105">
-<img class="w-full h-full object-cover" data-alt="A mystical lake hidden deep within a canyon, reflecting a vibrant purple sunset. The water is perfectly still, mirroring the surrounding steep cliffs and ancient stone ruins in a cinematic, high-contrast digital art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOz_icrGoWo07wrupTh6ESixFyi26SVV6jSKO6Mcj1L_Fi_5fZ2D6_IfheFLuVeAW7XKbN2NEnl5_bf0Hb6HNaGApETBSvdsvmGO-BzWDWXtb-XpJ7mOdCSc_zCH16_KK0DbC-0--fzT_mcfDZPsnV86mvAECMALoPWB_QJkdmmHt1aeN3mOPS7UhoSW27canS4Hh4DZi_shen3iOLkuiIwC5pwKILFyvljDtszKLKnyYWxFwMekzQuQxlsJM4SNodfFZSByZ12Ozr"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-<div class="absolute bottom-4 left-4">
-<span class="font-label-caps text-xs text-primary">JOHTO</span>
-<p class="font-bold text-white">Lake of Rage Rain</p>
-</div>
-</div>
-</div>
-</div>
-</div>
+</div> -->
+
 </div>
 </main>
 </div>
@@ -366,23 +293,25 @@
 <img class="w-full h-full object-cover" data-alt="Floating audio icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa1wQ7fJ7NleMgpDjbeuDRUJIjXVtTG9CZ5s7580U3TF5pb5W_evcW2tNhbdkqjp0jjEgMMexaSCffmL5JhZ8UBBB1Z4HMbqxEJut9qv04D3saear5vXzg-0A45SqgymI76V3aTuomq_6nwwnSPVtZvEwjLrORGd35CJKoQJm5g6fwA-ryNpZTLtZ5Cn1KL2MFDxDkxYNa_rot1UZtw3W0ZBdl6hsxUPu3lnCOqXsPFfv9kVKBHL5A2ysXLIVtOXv7TI4ZkxMy61Ls"/>
 </div>
 <div class="flex-1 overflow-hidden">
-<p class="font-bold text-white text-sm truncate">Eon Flute Melodies</p>
-<p class="text-[10px] text-primary truncate font-label-caps">HOENN RADIO • LIVE</p>
+<p class="font-bold text-white text-sm truncate">Pokémon Theme Song</p>
+<p class="text-[10px] text-primary truncate font-label-caps">KANTO CLASSICS • ORIGINAL</p>
 </div>
-<div class="flex items-center gap-2">
-<button class="material-symbols-outlined text-on-surface hover:text-primary p-2">skip_previous</button>
+<div class="flex items-center gap-1">
+<button id="seekBackBtn" type="button" class="material-symbols-outlined text-on-surface hover:text-primary p-2" aria-label="Rewind 10 seconds">replay_10</button>
+<button id="skipPrevBtn" type="button" class="material-symbols-outlined text-on-surface hover:text-primary p-2" aria-label="Previous track">skip_previous</button>
 <button class="w-10 h-10 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center hover:scale-110 active:scale-95 transition-all">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pause</span>
 </button>
-<button class="material-symbols-outlined text-on-surface hover:text-primary p-2">skip_next</button>
+<button id="skipNextBtn" type="button" class="material-symbols-outlined text-on-surface hover:text-primary p-2" aria-label="Next track">skip_next</button>
+<button id="seekForwardBtn" type="button" class="material-symbols-outlined text-on-surface hover:text-primary p-2" aria-label="Forward 10 seconds">forward_10</button>
 </div>
-<div class="hidden md:flex flex-col flex-1 max-w-[120px] gap-1 ml-4">
+<div class="flex flex-col flex-1 min-w-[80px] max-w-[140px] gap-1 ml-2 md:ml-4">
 <div class="flex justify-between text-[8px] font-label-caps text-on-surface-variant">
-<span>02:45</span>
-<span>04:12</span>
+<span id="audioTimeCurrent">00:00</span>
+<span id="audioTimeTotal">00:00</span>
 </div>
-<div class="h-1 bg-white/10 rounded-full overflow-hidden">
-<div class="w-[60%] h-full bg-primary shadow-[0_0_8px_#8fd6ff]"></div>
+<div id="audioProgressBar" class="h-1.5 bg-white/10 rounded-full overflow-hidden cursor-pointer group" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+<div id="audioProgressFill" class="h-full bg-primary shadow-[0_0_8px_#8fd6ff] pointer-events-none transition-[width] duration-100" style="width: 0%"></div>
 </div>
 </div>
 </div>

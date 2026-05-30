@@ -20,8 +20,13 @@ window.RegionExplorer.AudioEngine = (function () {
       masterGain.connect(analyser);
       analyser.connect(ctx.destination);
     }
-    if (ctx.state === 'suspended') ctx.resume();
     return ctx;
+  }
+
+  async function ensureContext() {
+    const c = getContext();
+    if (c.state === 'suspended') await c.resume();
+    return c;
   }
 
   function stopAll() {
@@ -44,8 +49,8 @@ window.RegionExplorer.AudioEngine = (function () {
     ambienceNodes = [];
   }
 
-  function playTone(freq, start, duration, type = 'sine', gain = 0.08) {
-    const c = getContext();
+  async function playTone(freq, start, duration, type = 'sine', gain = 0.08) {
+    const c = await ensureContext();
     const osc = c.createOscillator();
     const g = c.createGain();
     osc.type = type;
@@ -68,10 +73,10 @@ window.RegionExplorer.AudioEngine = (function () {
     red: { name: "Red's Theme", bpm: 100, scale: [196, 220, 246.94, 261.63, 293.66, 329.63], mood: 'heroic' },
   };
 
-  function playTheme(themeId) {
+  async function playTheme(themeId) {
     stopAll();
     const theme = THEMES[themeId] || THEMES.eon;
-    const c = getContext();
+    const c = await ensureContext();
     const now = c.currentTime;
     const beat = 60 / theme.bpm;
     const scale = theme.scale;
@@ -107,10 +112,10 @@ window.RegionExplorer.AudioEngine = (function () {
     rain: { filter: 600, noiseGain: 0.07, tone: 200 },
   };
 
-  function playAmbience(type) {
+  async function playAmbience(type) {
     stopAmbience();
     const cfg = AMBIENCE[type] || AMBIENCE.forest;
-    const c = getContext();
+    const c = await ensureContext();
     const bufferSize = 2 * c.sampleRate;
     const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
     const data = buffer.getChannelData(0);
@@ -155,6 +160,7 @@ window.RegionExplorer.AudioEngine = (function () {
     stopAmbience,
     getAnalyser,
     getContext,
+    ensureContext,
     THEMES,
     AMBIENCE,
   };
